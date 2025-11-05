@@ -1,0 +1,895 @@
+{
+  "questions": [
+    {
+      "question": "<p>When calling the Azure AI Translator text API using a <strong>multi-service</strong> resource key, what additional HTTP header must you include along with the subscription key?</p>",
+      "answer_options": [
+        "A. <code>Ocp-Apim-Subscription-Region</code> (with the resource's region)",
+        "B. <code>Ocp-Apim-Subscription-Key</code> (the key itself)",
+        "C. <code>Authorization</code>: Bearer token",
+        "D. <code>Ocp-Apim-Subscription-Location</code>"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>When using an Azure AI multi-service or regional Translator resource, you must include the <code>Ocp-Apim-Subscription-Region</code> header, set to the resource's region, in addition to the subscription key. This is not required for global Translator resources. The region header ensures the request is routed correctly for multi-service keys.</p>"
+    },
+    {
+      "question": "<p>You have a <strong>regional</strong> Azure AI Translator resource (not a global resource). Which headers must you include in REST API requests to authenticate?</p>",
+      "answer_options": [
+        "A. Both <code>Ocp-Apim-Subscription-Key</code> and <code>Ocp-Apim-Subscription-Region</code>",
+        "B. Only <code>Ocp-Apim-Subscription-Key</code>",
+        "C. Only <code>Ocp-Apim-Subscription-Region</code>",
+        "D. A bearer <code>Authorization</code> header instead of a key"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>For a regional Translator resource, you must include two headers in each request: the subscription key and the resource's region. The Azure documentation shows that regional resources require <code>Ocp-Apim-Subscription-Key</code> and <code>Ocp-Apim-Subscription-Region</code> to be provided in the request.</p>"
+    },
+    {
+      "question": "<p>Which HTTP request header is used to pass the API key when calling an Azure AI service REST API?</p>",
+      "answer_options": [
+        "A. <code>Ocp-Apim-Subscription-Key</code>",
+        "B. <code>x-api-key</code>",
+        "C. <code>Ocp-Apim-Subscription-ID</code>",
+        "D. <code>Primary-Key</code>"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>Azure AI services use the <code>Ocp-Apim-Subscription-Key</code> header to pass the resource's API key for authentication. (Alternatively, an Authorization bearer token can be used, but for key-based auth this is the correct header.)</p>"
+    },
+    {
+      "question": "<p>If you obtain an Azure AD (Microsoft Entra ID) access token to call an Azure AI service, which header should you use to authenticate the REST API request?</p>",
+      "answer_options": [
+        "A. <code>Authorization: Bearer &lt;token&gt;</code>",
+        "B. <code>Ocp-Apim-Subscription-Key: &lt;token&gt;</code>",
+        "C. <code>x-ms-auth-token: &lt;token&gt;</code>",
+        "D. <code>Ocp-Apim-Subscription-Token: &lt;token&gt;</code>"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>When using an Azure AD OAuth token, the request should include an <code>Authorization</code> header with the value <code>Bearer &lt;your_token&gt;</code>. Azure AI services accept bearer tokens as documented (instead of a subscription key).</p>"
+    },
+    {
+      "question": "<p>Which built-in Azure role must you assign to a service principal to allow it to call an Azure AI service's APIs using Azure AD authentication (instead of an API key)?</p>",
+      "answer_options": [
+        "A. <strong>Cognitive Services User</strong>",
+        "B. Cognitive Services <strong>Contributor</strong>",
+        "C. Owner",
+        "D. Reader"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>To access an Azure AI service via Azure AD, the identity (service principal) needs the <strong>Cognitive Services User</strong> role on that resource. This role permits applications to invoke the cognitive service's APIs. (The 'Contributor' role, despite its name, does not grant access to the data-plane API calls in this context.)</p>"
+    },
+    {
+      "question": "<p>What is required on an Azure AI service resource in order to use Microsoft Entra ID (Azure AD) authentication for calling its API?</p>",
+      "answer_options": [
+        "A. The resource must have a <strong>custom subdomain</strong> name configured",
+        "B. It must be deployed in the Global region",
+        "C. It must have an Azure AD admin user assigned",
+        "D. Nothing; Azure AD authentication works by default on any cognitive resource"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>Azure AD authentication for Azure AI services requires the resource to use a <em>custom subdomain</em> (custom DNS name). The default regional endpoints (e.g., *.cognitiveservices.azure.com without a custom name) do not support Azure AD tokens. Therefore, enabling a custom subdomain on the resource is a prerequisite for Azure AD based auth.</p>"
+    },
+    {
+      "question": "<p>You receive an HTTP <code>415 Unsupported Media Type</code> error when calling the Azure AI Vision image analysis API with a binary image. What is the most likely cause?</p>",
+      "answer_options": [
+        "A. The <strong>Content-Type</strong> header is incorrect for the payload (it should be <code>application/octet-stream</code> for binary image data)",
+        "B. The image is too large in file size",
+        "C. The subscription key is invalid",
+        "D. The API endpoint URL is wrong"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>A 415 status indicates the content type is not supported. For binary image data, the request must have <code>Content-Type: application/octet-stream</code> (or an image MIME type). If you used the JSON content type by mistake, the service will reject it. For image URLs, by contrast, <code>application/json</code> would be correct.</p>"
+    },
+    {
+      "question": "<p>Which query string parameter allows you to specify which visual features (e.g. Tags, Objects, Categories) the Azure AI Vision <code>Analyze Image</code> API should return?</p>",
+      "answer_options": [
+        "A. <code>visualFeatures</code>",
+        "B. <code>features</code>",
+        "C. <code>include</code>",
+        "D. <code>details</code>"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>The <code>visualFeatures</code> parameter is used to specify which visual feature types you want in the response (such as Categories, Tags, Objects, etc.). For example, <code>?visualFeatures=Tags,Objects</code> in the URL will limit the analysis to those features.</p>"
+    },
+    {
+      "question": "<p>If you only need image <strong>tags</strong> from Azure AI Vision, how can you optimize your API call?</p>",
+      "answer_options": [
+        "A. Call the dedicated <code>/tag</code> API endpoint (e.g., <code>/vision/v3.2/tag</code>) to get only tags",
+        "B. Call the general <code>/analyze</code> endpoint without any parameters",
+        "C. Use the <code>visualFeatures=Tags</code> query on the analyze endpoint, which is the only way",
+        "D. There is no way to limit the response to only tags"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>Azure AI Vision provides specialized endpoints for specific tasks. For example, instead of using the generic <code>Analyze</code> with filters, you can directly call the <code>/tag</code> endpoint to get image tags only. This is more efficient when you only need tags.</p>"
+    },
+    {
+      "question": "<p>You submitted a document to Azure AI Document Intelligence (Form Recognizer) for analysis and got a <code>202 Accepted</code> response. How do you retrieve the results once processing is complete?</p>",
+      "answer_options": [
+        "A. Use the URL provided in the <strong>Operation-Location</strong> response header to poll for the result status and then get the analysis output",
+        "B. The results will be included in the response body after a delay – recheck the same response later",
+        "C. Resend the same request until the service returns 200 OK with results",
+        "D. The service will push the results to an Azure Storage blob automatically"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>When an operation is long-running, the service returns a 202 status and an <code>Operation-Location</code> header. You should perform a GET request to that URL to check the status and retrieve results once ready. The initial 202 response body is empty (no results immediately).</p>"
+    },
+    {
+      "question": "<p>Which endpoint is used to exchange a Cognitive Services resource key for an access token (to use in the <code>Authorization</code> header)?</p>",
+      "answer_options": [
+        "A. <code>https://&lt;your-region&gt;.api.cognitive.microsoft.com/sts/v1.0/issueToken</code> ",
+        "B. <code>https://login.microsoftonline.com/&lt;tenant-id&gt;/oauth2/token</code>",
+        "C. <code>https://&lt;your-resource-name&gt;.cognitiveservices.azure.com/issueToken</code>",
+        "D. <code>https://api.cognitive.microsoft.com/token</code>"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>The token issuance endpoint for Azure AI services is at the cognitive services domain (the <code>sts/v1.0/issueToken</code> path). For example, <code>https://<em>region</em>.api.cognitive.microsoft.com/sts/v1.0/issueToken</code> is used to obtain a token using a subscription key. (Global resources use <code>api.cognitive.microsoft.com</code> without a region prefix.)</p>"
+    },
+    {
+      "question": "<p>About how long is an access token from the Azure Cognitive Services <code>issueToken</code> API valid once you obtain it?</p>",
+      "answer_options": [
+        "A. Approximately 10 minutes",
+        "B. 1 hour",
+        "C. 24 hours",
+        "D. Until you revoke it"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>Cognitive Services access tokens (obtained via the <code>sts/v1.0/issueToken</code> endpoint) are short-lived, roughly 10 minutes in duration. After that, you need to request a new token.</p>"
+    },
+    {
+      "question": "<p>You created a <strong>global</strong> Azure Translator resource. How do you authenticate your REST API calls to it?</p>",
+      "answer_options": [
+        "A. Include only the <code>Ocp-Apim-Subscription-Key</code> header (no region header needed for global resources)",
+        "B. Include both key and region headers",
+        "C. Use only an Azure AD token; keys are not accepted for global resources",
+        "D. Set the key in a query parameter instead of a header"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>A Translator resource created with the Global region uses the global endpoint and requires just the subscription key header for authentication. The documentation indicates that for a global translator resource, only the key header is needed (no <code>Ocp-Apim-Subscription-Region</code> is required in this case).</p>"
+    },
+    {
+      "question": "<p>Which Azure CLI command will create a new Azure AI Face service resource in West Europe with the S0 tier?</p>",
+      "answer_options": [
+        "A. <code>az cognitiveservices account create -n MyFaceResource -g MyResourceGroup --kind Face --sku S0 -l WestEurope</code>",
+        "B. <code>az cognitiveservices account create --type FaceAPI --tier S0 --region westeurope</code>",
+        "C. <code>az face create -n MyFaceResource -g MyResourceGroup --pricing S0 --location WestEurope</code>",
+        "D. <code>az cognitiveservices account create --kind CognitiveServices --sku Face_S0 -l westeurope</code>"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>To create a Face API resource via CLI, you use the <code>az cognitiveservices account create</code> command with <code>--kind Face</code>, specifying the name, resource group, location, and SKU. For example: <code>--kind Face --sku S0 -l WestEurope</code>. The other options are not valid CLI syntax.</p>"
+    },
+    {
+      "question": "<p>Which CLI parameters would you include to create a Text Analytics (Language) resource with a system-assigned managed identity and a customer-provided storage account?</p>",
+      "answer_options": [
+        "A. Use <code>--assign-identity</code> to enable a managed identity, and <code>--storage</code> with the JSON array of storage account resource IDs",
+        "B. Use <code>--mi-system</code> and <code>--attach-storage</code>",
+        "C. It's not possible to set those at creation time",
+        "D. Provide the identity and storage settings after creation via separate commands"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>The Azure CLI supports enabling a managed identity at creation (<code>--assign-identity</code>) and attaching storage accounts via the <code>--storage</code> parameter (which takes a JSON configuration). The documentation shows examples of using <code>--assign-identity</code> and <code>--storage</code> for a Text Analytics resource creation.</p>"
+    },
+    {
+      "question": "<p>Which flag would you add to the Azure CLI <code>az cognitiveservices account create</code> command to assign a system-managed identity to the new Azure AI service resource?</p>",
+      "answer_options": [
+        "A. <code>--assign-identity</code>",
+        "B. <code>--enable-msi</code>",
+        "C. <code>--managed-identity true</code>",
+        "D. <code>--system-identity</code>"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>Adding <code>--assign-identity</code> to the create command will create and assign an Azure AD managed identity to the cognitive service resource. This allows the service to authenticate to other Azure services (like Key Vault for encryption keys).</p>"
+    },
+    {
+      "question": "<p>You want to encrypt your Azure AI service resource with a customer-managed key (CMK). Which CLI options must you use during creation?</p>",
+      "answer_options": [
+        "A. Provide <code>--assign-identity</code> and the <code>--encryption</code> parameter with Key Vault details (key URI, etc.)",
+        "B. Just <code>--encryption-key-url</code>",
+        "C. <code>--enable-encryption true</code> (the CLI will pick a key automatically)",
+        "D. It's not supported to set CMK in Azure CLI for cognitive services"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>To use a customer-managed Key Vault key for encryption, you need to assign a managed identity to the resource (so it can access the key) and specify the encryption properties. In CLI, that means using <code>--assign-identity</code> and <code>--encryption</code> (with a JSON specifying the Key Vault URI, key name/version). This ensures the resource will use that key for at-rest encryption.</p>"
+    },
+    {
+      "question": "<p>What Azure CLI command retrieves the API keys for a given Azure AI service resource?</p>",
+      "answer_options": [
+        "A. <code>az cognitiveservices account keys list --name &lt;resourceName&gt; -g &lt;resourceGroup&gt;</code>",
+        "B. <code>az cognitiveservices account show-keys -n ...</code>",
+        "C. <code>az cognitiveservices list-keys ...</code>",
+        "D. <code>az resource show --resource-type cognitiveservices/accountKeys</code>"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>You can retrieve the two keys of a cognitive service account using: <code>az cognitiveservices account keys list</code>, specifying the account name and resource group. This returns the primary and secondary keys.</p>"
+    },
+    {
+      "question": "<p>How can you generate a new API key for your Azure AI service resource using Azure CLI (without creating a new resource)?</p>",
+      "answer_options": [
+        "A. Run <code>az cognitiveservices account keys regenerate --name &lt;res&gt; -g &lt;rg&gt; --key-name &lt;Key1|Key2&gt;</code>",
+        "B. Delete and recreate the resource to get new keys",
+        "C. Use <code>az cognitiveservices account update --rotate-keys</code>",
+        "D. Azure AI keys cannot be regenerated once created"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>Azure CLI provides a command to regenerate (rotate) keys: <code>az cognitiveservices account keys regenerate</code>. You specify which key (Key1 or Key2) to regenerate. This invalidates the old key value and gives you a new key for that slot.</p>"
+    },
+    {
+      "question": "<p>Which CLI command allows you to check the current usage statistics (e.g., number of transactions) of your Azure AI service resource against its quota?</p>",
+      "answer_options": [
+        "A. <code>az cognitiveservices account list-usage --name &lt;resource&gt; -g &lt;group&gt;</code>",
+        "B. <code>az cognitiveservices account show --usage</code>",
+        "C. <code>az cognitiveservices account monitor --name ...</code>",
+        "D. <code>az monitor cognitive-services metrics</code>"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p><code>az cognitiveservices account list-usage</code> will list the current usage metrics (such as transactions count) for a cognitive service resource. This helps monitor consumption relative to quota.</p>"
+    },
+    {
+      "question": "<p>You want to know what SKUs (pricing tiers) are available for a particular Azure AI service in a region via CLI. What command would you use?</p>",
+      "answer_options": [
+        "A. <code>az cognitiveservices account list-skus --name &lt;res&gt; -g &lt;rg&gt;</code>",
+        "B. <code>az cognitiveservices account show-skus</code>",
+        "C. <code>az cognitiveservices list-available-skus</code>",
+        "D. Check the Azure documentation; CLI cannot list SKUs"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>The Azure CLI command <code>az cognitiveservices account list-skus</code> will list the valid SKUs for the specified cognitive service resource type (and region). This shows which pricing tiers (F0, S0, etc.) are available.</p>"
+    },
+    {
+      "question": "<p>Which Azure CLI command can show all valid <code>--kind</code> values (service types) for creating an Azure AI (Cognitive Services) account?</p>",
+      "answer_options": [
+        "A. <code>az cognitiveservices account list-kinds</code>",
+        "B. <code>az cognitiveservices account create --help</code>",
+        "C. <code>az cognitiveservices list service-types</code>",
+        "D. <code>az cognitiveservices account kinds</code>"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>The CLI provides <code>az cognitiveservices account list-kinds</code> to output all the valid service <em>kind</em> strings that can be used when creating a cognitive service account (e.g., Face, TextAnalytics, etc.).</p>"
+    },
+    {
+      "question": "<p>How can you restrict network access to your Azure AI service so that only a specific subnet or IP can call it?</p>",
+      "answer_options": [
+        "A. By configuring a virtual network or firewall rules. For example, use <code>az cognitiveservices account network-rule add</code> to allow a certain IP range or subnet",
+        "B. Cognitive Services resources cannot be network-restricted",
+        "C. By enabling a setting in the Azure portal but no CLI support",
+        "D. By using Azure Front Door to filter clients (the service itself has no network controls)"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>Azure AI (Cognitive Services) accounts support network isolation; you can add virtual network or IP firewall rules. The CLI command <code>az cognitiveservices account network-rule add</code> is used to allow a specific IP or subnet. (Alternatively, you can use Private Endpoints for full network isolation.)</p>"
+    },
+    {
+      "question": "<p>Your Azure AI service resource is on the Free tier (F0). You want to upgrade it to Standard (S0) without redeploying. Which CLI command should you use?</p>",
+      "answer_options": [
+        "A. <code>az cognitiveservices account update --sku S0 --name &lt;resName&gt; -g &lt;resGroup&gt;</code>",
+        "B. <code>az cognitiveservices account scale --sku S0</code>",
+        "C. <code>az cognitiveservices account create --sku S0</code> (you must create a new resource)",
+        "D. Change the tier in the portal; it cannot be done via CLI"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>The Azure CLI <code>az cognitiveservices account update</code> allows changing the SKU (pricing tier) of the service, as shown in examples where SKU and tags are updated. This lets you move from F0 to S0 in-place (assuming the service supports a free tier and standard tier).</p>"
+    },
+    {
+      "question": "<p>Which <code>--kind</code> value should you specify in an Azure CLI command to create a <em>multi-service</em> Azure AI resource that can be used for multiple services (Vision, Language, etc.)?</p>",
+      "answer_options": [
+        "A. <code>AIServices</code>",
+        "B. <code>CognitiveServices</code>",
+        "C. <code>MultiService</code>",
+        "D. Leave <code>--kind</code> blank for auto-detect"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>To create a unified (multi-service) Azure AI resource via CLI, use <code>--kind AIServices</code>. The AIServices kind represents an Azure AI multi-service account that supports multiple cognitive services under one key. ('CognitiveServices' was used in older versions, but AIServices is the current specification.)</p>"
+    },
+    {
+      "question": "<p>Which Azure CLI parameter allows you to set a custom subdomain name for an Azure AI service resource (for example, to support Azure AD authentication)?</p>",
+      "answer_options": [
+        "A. <code>--custom-domain</code>",
+        "B. <code>--subdomain</code>",
+        "C. <code>--hostname</code>",
+        "D. <code>--domain-name</code>"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>The <code>--custom-domain</code> option on <code>az cognitiveservices account create</code> lets you specify a unique subdomain for your resource's endpoint URL. This is required if you want to enable Azure AD authentication (since Azure AD requires a custom domain on the cognitive service resource).</p>"
+    },
+    {
+      "question": "<p>If you delete an Azure AI service resource, it is soft-deleted. How can you permanently remove the deleted resource using CLI without waiting for automatic deletion?</p>",
+      "answer_options": [
+        "A. Run <code>az cognitiveservices account purge --name &lt;resName&gt; -g &lt;resGroup&gt;</code>",
+        "B. Remove it from the portal Recycle Bin",
+        "C. Use <code>az cognitiveservices account delete --force</code> a second time",
+        "D. It cannot be purged early; you must wait for the retention period to end"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>Cognitive Services accounts support soft-delete. To permanently delete a soft-deleted account immediately, you can use the <code>az cognitiveservices account purge</code> command. This irreversibly deletes the resource and frees up its name for reuse.</p>"
+    },
+    {
+      "question": "<p>You accidentally deleted a cognitive service resource. Which CLI command can attempt to restore the deleted Azure AI service (assuming it is within the retention period)?</p>",
+      "answer_options": [
+        "A. <code>az cognitiveservices account recover --name &lt;resName&gt; -g &lt;resGroup&gt;</code>",
+        "B. <code>az cognitiveservices account restore</code>",
+        "C. <code>az resource recover</code> with the resource ID",
+        "D. This is not possible – once deleted, it cannot be recovered"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>The CLI provides <code>az cognitiveservices account recover</code> to undo a soft-delete of a cognitive service resource. If the resource was deleted (soft-deleted) recently and still in the retention window, this command will restore it with all its previous settings.</p>"
+    },
+    {
+      "question": "<p>You want to create a cognitive service resource in a specific Azure subscription using Azure CLI (not your default). How can you specify the subscription in the <code>az cognitiveservices account create</code> command?</p>",
+      "answer_options": [
+        "A. By using the <code>--subscription &lt;SubscriptionID&gt;</code> flag in the command",
+        "B. The CLI always uses the currently active subscription; you cannot override it in a single command",
+        "C. By including the subscription ID in the resource name",
+        "D. By logging in with that subscription's credentials separately"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>You can target a specific subscription in any Azure CLI command by using the <code>--subscription</code> parameter (or by setting the context with <code>az account set</code>). In the context of resource creation, adding <code>--subscription &lt;ID&gt;</code> will ensure the resource is created in that subscription.</p>"
+    },
+    {
+      "question": "<p>What <code>--kind</code> value corresponds to the Azure Translator service when creating a cognitive services resource via CLI?</p>",
+      "answer_options": [
+        "A. <code>TextTranslation</code>",
+        "B. <code>TranslatorText</code>",
+        "C. <code>Translation</code>",
+        "D. <code>TextTranslator</code>"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>The Azure Translator text service uses the kind identifier <code>TextTranslation</code> for resource creation. The list of valid kinds (from Azure CLI documentation) includes 'TextTranslation' as the kind value for the translation service.</p>"
+    },
+    {
+      "question": "<p>You need to create a Language Understanding (LUIS) resource using CLI (legacy service). Which <code>--kind</code> should be used for LUIS?</p>",
+      "answer_options": [
+        "A. <code>LUIS</code>",
+        "B. <code>LanguageUnderstanding</code>",
+        "C. <code>Language</code>",
+        "D. <code>QnAMaker</code>"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>The kind value for the LUIS (Language Understanding) service is <code>LUIS</code>. (Note: In current Azure AI services, LUIS functionality is offered via Conversational Language Understanding in Azure AI Language.)</p>"
+    },
+    {
+      "question": "<p>You need to run an Azure AI service container in a completely offline environment (no internet access) on an ongoing basis. How can you legally achieve this?</p>",
+      "answer_options": [
+        "A. Obtain a <strong>commitment tier license for disconnected containers</strong> (e.g., DC0 tier), which allows offline use for a fixed fee",
+        "B. Use the standard container with your key; no additional steps are needed for indefinite offline use",
+        "C. It's not possible to run Azure Cognitive Services offline under any circumstance",
+        "D. Use a free trial key, which doesn't enforce connectivity"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>For fully offline scenarios, Microsoft offers a special commitment tier for containers (often labeled DC or disconnected tiers). You must apply for and purchase a disconnected container license (such as DC0). This allows you to run the containers without continuous internet connectivity by paying a fixed fee, and it ensures compliance with licensing by using a time-limited offline license file.</p>"
+    },
+    {
+      "question": "<p>What information from your Azure account do you need to supply when starting an Azure AI service Docker container?</p>",
+      "answer_options": [
+        "A. The Azure AI resource's <strong>endpoint URL</strong> and an <strong>API key</strong>, and you must accept the license (EULA)",
+        "B. Only your Azure subscription ID (the container will auto-detect service)",
+        "C. No Azure info needed &mdash; the container runs fully offline by default",
+        "D. An Azure Active Directory token for authentication"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>To run a cognitive service container, you must provide it with: (1) an endpoint URL of an Azure AI resource for billing, (2) a valid API key for that resource, and (3) acceptance of the license terms (EULA). These are passed as parameters (e.g., <code>Billing</code>, <code>ApiKey</code>, and <code>Eula=accept</code>) when starting the container.</p>"
+    },
+    {
+      "question": "<p>Which parameter must be included to acknowledge the license terms when running an Azure AI service container via <code>docker run</code>?</p>",
+      "answer_options": [
+        "A. <code>Eula=accept</code>",
+        "B. <code>License=true</code>",
+        "C. <code>AcceptEULA=1</code>",
+        "D. No license acceptance is needed for the container"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>You must explicitly accept the Microsoft license terms by providing <code>Eula=accept</code> as an environment variable or argument in the <code>docker run</code> command. The container will not start without this acceptance.</p>"
+    },
+    {
+      "question": "<p>In the Docker <code>run</code> command for an Azure AI service container, what are the names of the environment variables used to supply your Azure resource's endpoint and key?</p>",
+      "answer_options": [
+        "A. <code>Billing</code> (for the endpoint URL) and <code>ApiKey</code> (for the key)",
+        "B. <code>AZURE_ENDPOINT</code> and <code>AZURE_KEY</code>",
+        "C. <code>CogServiceEndpoint</code> and <code>CogServiceKey</code>",
+        "D. They are taken from a config file, not environment variables"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>The container expects the Azure resource endpoint and API key via parameters named <code>Billing</code> (for the endpoint URL) and <code>ApiKey</code> (for the key). For example: <code>--env Billing={ENDPOINT_URI} --env ApiKey={API_KEY}</code> in the <code>docker run</code> command.</p>"
+    },
+    {
+      "question": "<p>How can you enable an Azure AI service container to run in a completely offline environment (no internet connectivity) after it's been deployed?</p>",
+      "answer_options": [
+        "A. Start the container with the <code>DownloadLicense=True</code> setting once while online to fetch a license file for offline use",
+        "B. Set an environment variable OFFLINE_MODE=1",
+        "C. It is not possible to run the containers without internet connectivity",
+        "D. Obtain a static license file from Microsoft support"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>To operate a cognitive services container without continuous internet, you need to acquire a license file. This is done by running the container with <code>DownloadLicense=True</code> (and your key/endpoint) to download a time-limited license to the container. Once the license is downloaded, the container can run disconnected using that license file.</p>"
+    },
+    {
+      "question": "<p>Your container fails to start and logs an illegal instruction error. What hardware requirement should you verify on the host machine for Azure AI service containers?</p>",
+      "answer_options": [
+        "A. Ensure the CPU supports <strong>AVX2</strong> (Advanced Vector Extensions 2) instructions",
+        "B. A GPU must be present",
+        "C. At least 64 GB of RAM is needed",
+        "D. The host must run Windows 10 or higher"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>Azure AI service containers require a 64-bit CPU with AVX2 support. If the host CPU does not support AVX2, the container will not run properly. This is a common cause of failure on older processors.</p>"
+    },
+    {
+      "question": "<p>You plan to run an Azure AI service container on a Windows environment. What must you ensure about your Docker configuration on Windows?</p>",
+      "answer_options": [
+        "A. Docker is set to use <strong>Linux containers</strong> (the cognitive service containers are Linux-based)",
+        "B. Docker is running in Windows Container mode",
+        "C. Install Docker Enterprise edition",
+        "D. Containers are not supported on Windows at all"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>Azure AI service containers are provided as Linux container images. On a Windows machine, Docker Desktop must be configured to run Linux containers (instead of Windows containers). Otherwise, the container will not be able to run.</p>"
+    },
+    {
+      "question": "<p>Which network destinations must be reachable from the host running an Azure AI container in connected mode?</p>",
+      "answer_options": [
+        "A. Port 443 (HTTPS) to <code>*.cognitive.microsoft.com</code> and <code>*.cognitiveservices.azure.com</code> (Azure Cognitive Services endpoints)",
+        "B. Port 80 to azure.com",
+        "C. No outbound network access is required for containers",
+        "D. Only connections to Azure Container Registry on port 443"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>The container must send billing and metering data to Azure. It communicates over HTTPS (port 443) to Azure Cognitive Services endpoints (domains like <code>*.cognitive.microsoft.com</code> and <code>*.cognitiveservices.azure.com</code>). These should be allowed through any firewall in connected mode.</p>"
+    },
+    {
+      "question": "<p>By default, what authentication or access control is enforced on the REST API of an Azure AI service container (e.g., the Computer Vision container) once it is running?</p>",
+      "answer_options": [
+        "A. None – by default the container's endpoints do <strong>not</strong> require any API key or token (it's up to you to secure access)",
+        "B. It requires the same API key as the cloud service for each call",
+        "C. It uses basic authentication (user:password printed in logs)",
+        "D. It only allows localhost connections by default"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>Out-of-the-box, the container does not enforce authentication on its API endpoints. It's expected that you run it in a secure environment or behind your own authentication proxy. If needed, you must implement custom access control because by default the container endpoint is unsecured.</p>"
+    },
+    {
+      "question": "<p>You want to use one Azure resource (one set of keys) to license multiple different Azure AI containers. Which containers can share a single Azure AI <em>multi-service</em> resource for billing?</p>",
+      "answer_options": [
+        "A. Azure AI Vision, Language, and LUIS containers can use the same multi-service resource/key",
+        "B. All Azure AI service containers (including Face, Speech, etc.) can use one multi-service resource",
+        "C. Only containers of the exact same type can share a resource key",
+        "D. None – each container always needs its own dedicated resource"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>A single multi-service Azure AI resource supports Vision (Computer Vision, OCR), Language (Text Analytics, etc.), and LUIS containers under one key. Services like Face or Speech are not part of the multi-service resource and require their own resources. So Vision, Language, LUIS containers can share one multi-service key.</p>"
+    },
+    {
+      "question": "<p>How can you verify that your environment (network connectivity, etc.) is set up correctly for Azure AI containers <em>before</em> running a specific service container?</p>",
+      "answer_options": [
+        "A. Run the Azure Cognitive Services <strong>diagnostic container</strong> (mcr.microsoft.com/azure-cognitive-services/diagnostic) to test connectivity and environment configuration",
+        "B. There is no built-in way; you must run the actual container and troubleshoot errors",
+        "C. Use Azure Monitor to test outbound connectivity",
+        "D. Perform a dry-run mode of the container with a special flag"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>Microsoft provides a diagnostics container image for Azure AI services. By running <code>mcr.microsoft.com/azure-cognitive-services/diagnostic</code> with your endpoint and key, it will check common issues (like network connectivity to Azure) and report problems. This helps ensure the environment is ready before deploying the actual service container.</p>"
+    },
+    {
+      "question": "<p>Where are the official Azure AI service Docker container images hosted?</p>",
+      "answer_options": [
+        "A. On the Microsoft Container Registry (MCR) under <code>mcr.microsoft.com/azure-cognitive-services/...</code>",
+        "B. On Docker Hub (docker.io) under the azure organization",
+        "C. On Azure private registries per region",
+        "D. They are not publicly available"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>Azure AI service container images are published on Microsoft's Container Registry (MCR). For example, the Read OCR container image is <code>mcr.microsoft.com/azure-cognitive-services/vision/read</code>. Developers pull the images from MCR using Docker.</p>"
+    },
+    {
+      "question": "<p>After starting an Azure AI container (for example, the Vision OCR container), how can you explore or test its API endpoints?</p>",
+      "answer_options": [
+        "A. Open the container's built-in Swagger UI (OpenAPI documentation) by browsing to <code>http://&lt;host&gt;:&lt;port&gt;/swagger</code> ",
+        "B. Use the Azure Portal API tester for containers",
+        "C. Connect via Docker exec and run curl commands inside",
+        "D. It's not possible to test without writing a client application"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>Azure AI service containers come with an embedded Swagger UI. For example, browsing to <code>http://localhost:5000/swagger/</code> on a running container will display an interactive API documentation and testing interface. This allows you to invoke operations directly from a web page for experimentation.</p>"
+    },
+    {
+      "question": "<p>What URL path can be used to check if an Azure AI container is ready to accept requests?</p>",
+      "answer_options": [
+        "A. <code>/ready</code> on the container (e.g., <code>GET http://localhost:5000/ready</code>) returns a status indicating the container is initialized",
+        "B. <code>/health</code>",
+        "C. <code>/status</code>",
+        "D. The container homepage (<code>/</code>) returns 'OK' when ready"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>Azure AI containers expose a <code>/ready</code> endpoint (and a <code>/status</code> endpoint). A GET request to <code>/ready</code> confirms the container is up and ready for queries. This is commonly used for readiness probes in container orchestrators.</p>"
+    },
+    {
+      "question": "<p>True or False: When using an Azure AI service container connected to Azure, the container sends the content (images, text, etc.) that you analyze to Azure for processing as part of its operation.</p>",
+      "answer_options": [
+        "A. False – the container processes data locally and only sends metadata (billing information) to Azure",
+        "B. True – all data is forwarded to Azure for analysis",
+        "C. True, but it sends only anonymized summaries of the data",
+        "D. False – the container will queue data until internet is available, then send it"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>Data processed by the container stays local; only billing and metering information is sent to Azure. The container does <strong>not</strong> upload the images, text, or other payload content to Azure. This is a key reason to use containers for compliance.</p>"
+    },
+    {
+      "question": "<p>If an Azure AI container cannot communicate with Azure to send billing data (for example, due to a network outage), what will happen?</p>",
+      "answer_options": [
+        "A. The container will stop serving requests after several failed attempts to report usage, until connectivity is restored",
+        "B. The container will run indefinitely without any impact",
+        "C. The container shuts down immediately when it can't phone home",
+        "D. The container switches to the free tier automatically"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>Azure AI containers periodically attempt to send billing data (roughly every 10-15 minutes). If they cannot reach the Azure endpoint after multiple attempts (10 tries), the container will remain running but will not serve new requests until the connection is re-established.</p>"
+    },
+    {
+      "question": "<p>Which of the following are supported environments for deploying Azure AI service containers?</p>",
+      "answer_options": [
+        "A. On any Docker-compatible host, including <strong>Azure Kubernetes Service (AKS)</strong>, <strong>Azure Container Instances (ACI)</strong>, on-premises servers, or Azure Stack devices",
+        "B. Only on Azure virtual machines",
+        "C. Only on on-premises servers (Azure does not support running them in cloud)",
+        "D. Only on Windows hosts with Docker"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>Azure AI containers can run wherever Docker is available. Microsoft specifically mentions you can run them on-premises or in Azure (e.g., in AKS or ACI) or even on Azure Stack edge environments. In short, any environment that supports Docker and meets the requirements can host the containers.</p>"
+    },
+    {
+      "question": "<p>By default, on which port does an Azure AI service container (such as Vision or Language container) listen for HTTP requests?</p>",
+      "answer_options": [
+        "A. Port <strong>5000</strong> (e.g., the container's API is at <code>http://localhost:5000</code>) ",
+        "B. Port 443 (HTTPS)",
+        "C. Port 80",
+        "D. It picks a random available port on startup"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>Most cognitive services containers listen on port 5000 by default. For example, the sample docker run commands use <code>-p 5000:5000</code>, mapping container port 5000 to host port 5000. (Containers can be run on another port if specified, but 5000 is the default inside the container.)</p>"
+    },
+    {
+      "question": "<p>What is an advantage of using Azure AD (Microsoft Entra ID) authentication (bearer tokens) over API keys to access Azure AI services?</p>",
+      "answer_options": [
+        "A. It allows you to use Azure RBAC for fine-grained access control and avoids embedding secrets (keys) in client apps",
+        "B. It gives significantly better performance",
+        "C. It increases the service quota limits automatically",
+        "D. There is no advantage – API keys and AD tokens are equivalent"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>Using Azure AD tokens improves security and manageability. You can use Azure role-based access control to manage who/what can access the service, and you don't need to distribute secret keys to clients. Keys are simpler for prototyping but carry security risks if exposed.</p>"
+    },
+    {
+      "question": "<p>You are calling the Azure AI Speech-to-Text REST API using a subscription key. Which of the following is required in your request?</p>",
+      "answer_options": [
+        "A. Use the regional endpoint URL or include <code>Ocp-Apim-Subscription-Region</code> along with the <code>Ocp-Apim-Subscription-Key</code>",
+        "B. Only the Ocp-Apim-Subscription-Key header is needed for any region",
+        "C. A special Speech API key header <code>Ocp-Apim-Speech-Key</code>",
+        "D. You must use an Azure AD token; keys are not supported for Speech service"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>The Speech service is regional. If you use the region-specific endpoint (e.g., <code>yourname.cognitiveservices.azure.com</code>), the key alone is used. If a generic endpoint were used, a region would be needed. The safe approach is to either call the resource's custom endpoint or include <code>Ocp-Apim-Subscription-Region</code> with the key to indicate the region. (Speech service keys are tied to their region.)</p>"
+    },
+    {
+      "question": "<p>If you are running the Translator service container on-premises, which additional external URL should be allowed for it to fully function (besides the standard Azure endpoints)?</p>",
+      "answer_options": [
+        "A. <code>translatoronprem.blob.core.windows.net</code> (used by the Translator container to download required files)",
+        "B. <code>azure.translate.offline.net</code>",
+        "C. None, just the regular *.cognitive.microsoft.com endpoints",
+        "D. <code>microsofttranslator.com</code> for every request"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>The Translator container, when running in connected mode, may need to download language data files from a storage location. The domain <code>translatoronprem.blob.core.windows.net</code> is used for this purpose and should be allowlisted in addition to the cognitive services billing endpoints. This is documented for the Translator on-prem container scenario.</p>"
+    },
+    {
+      "question": "<p>Which of the following Azure AI services is <strong>NOT</strong> supported by the Azure AI multi-service (multi-capability) resource and therefore requires a separate resource?</p>",
+      "answer_options": [
+        "A. Azure AI Face service",
+        "B. Azure AI Vision service",
+        "C. Azure AI Language service",
+        "D. LUIS (Language Understanding)"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>The multi-service resource type covers Vision, Language, and LUIS, but notably <strong>does not</strong> include the Face API (nor some others like Speech). The Face service must be created as its own resource/key if you need to use it.</p>"
+    },
+    {
+      "question": "<p>The Azure Cognitive Services client libraries are primarily available in which programming languages (which Azure AI engineers are expected to know)?</p>",
+      "answer_options": [
+        "A. Python and C# (among others)",
+        "B. Java and PHP",
+        "C. C++ and Rust",
+        "D. Only via REST (no client libraries provided)"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>Azure provides client SDKs for Cognitive Services in multiple languages. According to the exam profile, Azure AI engineers are expected to be comfortable in languages such as Python and C#. (There are also SDKs for Java, JavaScript, etc., but Python and C# are common.)</p>"
+    },
+    {
+      "question": "<p>True or False: Every Azure Cognitive Service is available to run in a Docker container on-premises.</p>",
+      "answer_options": [
+        "A. False – only a subset of Azure AI services are offered as containers (the most commonly used ones like Vision, Language, etc.)",
+        "B. True – Microsoft provides container images for all cognitive services",
+        "C. True, but only under a special enterprise agreement",
+        "D. False – none of the services can run in customer-managed containers"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>Only certain Azure AI services have container support (for example, Vision, Form Recognizer, some Language services, Translator, etc.). Others (like Azure OpenAI or some new services) do not have on-prem container options. So not all cognitive services are containerized.</p>"
+    },
+    {
+      "question": "<p>Which web-based tool allows you to try out Azure Cognitive Services (like Vision or Language features) without writing code?</p>",
+      "answer_options": [
+        "A. Vision Studio and Language Studio (Azure's web portals for testing cognitive services)",
+        "B. Azure CLI in interactive mode",
+        "C. Azure AI Explorer desktop app",
+        "D. There is no such tool; you must write sample code or use the REST API"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>Microsoft provides web experiences such as <strong>Vision Studio</strong> and <strong>Language Studio</strong> where you can interactively test cognitive service capabilities in your browser. These are great for quick demos and understanding outputs without coding.</p>"
+    },
+    {
+      "question": "<p>Can an Azure resource (e.g., an Azure Function) call Azure Cognitive Services without an API key by using its Managed Identity?</p>",
+      "answer_options": [
+        "A. Yes – assign the Managed Identity the Cognitive Services User role on the resource and use Azure AD to obtain a token (no key needed)",
+        "B. No – managed identities cannot access Cognitive Services endpoints",
+        "C. Only in on-premises scenarios",
+        "D. Yes – but the managed identity must be the Owner of the cognitive resource"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>You can use Azure AD authentication via Managed Identity. The managed identity needs the appropriate RBAC role (Cognitive Services User) on the Cognitive Service resource, and then it can request a token (scope <code>https://cognitiveservices.azure.com/.default</code>) to call the service. This eliminates the need to store keys in your function or VM.</p>"
+    },
+    {
+      "question": "<p>Which Azure AI service would you use to detect and filter offensive or inappropriate content in user-provided text or images?</p>",
+      "answer_options": [
+        "A. Azure AI Content Moderator / Content Safety service",
+        "B. Azure AI Anomaly Detector",
+        "C. Azure AI OpenAI with moderation",
+        "D. Azure AI Custom Vision"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>Azure AI Content Moderator (and the newer Content Safety service) is specifically designed to identify profanity, adult or racy content, etc., in text and images. That is the service to use for content moderation tasks. The other services are not for general content filtering (OpenAI has some moderation but it's not a standalone service for any content).</p>"
+    },
+    {
+      "question": "<p>What type of data and scenario is the Azure Anomaly Detector service designed for?</p>",
+      "answer_options": [
+        "A. Time-series data to detect outliers or anomalies in trends (e.g., detecting unusual spikes or dips)",
+        "B. Detecting anomalies in images (like finding defective products)",
+        "C. Detecting anomalous sentences in text",
+        "D. Network intrusion detection"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>Azure Anomaly Detector is built for time-series anomaly detection – given a series of data points over time, it finds points that deviate from the expected pattern. For example, it can flag a sudden spike in temperature readings or a dip in website traffic that is out of the norm.</p>"
+    },
+    {
+      "question": "<p>You need to extract structured data from invoices and receipts in an automated way. Which Azure AI service should you use?</p>",
+      "answer_options": [
+        "A. Azure AI Document Intelligence (Form Recognizer)",
+        "B. Azure AI Vision (image analysis)",
+        "C. Azure AI Translator",
+        "D. Azure AI Speech to Text"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>Azure AI Document Intelligence (formerly Form Recognizer) is the service for extracting structured information from documents like invoices, receipts, forms, etc. It has prebuilt models for common document types and allows custom models.</p>"
+    },
+    {
+      "question": "<p>You want to automatically tag images with objects and descriptive labels. Which Azure AI service is designed for that task?</p>",
+      "answer_options": [
+        "A. Azure AI Vision (Image Analysis)",
+        "B. Azure AI Custom Vision",
+        "C. Azure AI Face",
+        "D. Azure AI Content Safety"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>Azure AI Vision's image analysis API provides features to detect objects in images and generate tags (labels) describing them. Custom Vision is used if the default tags are insufficient and you need to train a model for custom concepts.</p>"
+    },
+    {
+      "question": "<p>You have customer feedback text and want to determine if the sentiment is positive or negative. Which Azure AI service should you use?</p>",
+      "answer_options": [
+        "A. Azure AI Language (Text Analytics) sentiment analysis",
+        "B. Azure AI Content Moderator",
+        "C. Azure AI Vision",
+        "D. Azure AI Speech"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>The Text Analytics features of Azure AI (Language service) include sentiment analysis to classify text as positive, negative, or neutral. This is the appropriate service for analyzing customer feedback sentiment.</p>"
+    },
+    {
+      "question": "<p>Your application needs to translate text from English to Spanish dynamically. Which Azure AI service should you use?</p>",
+      "answer_options": [
+        "A. Azure AI Translator service",
+        "B. Azure AI Speech (with translation features)",
+        "C. Azure AI Text Analytics",
+        "D. Azure AI OpenAI"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>For text-to-text translation, Azure AI Translator is the dedicated service. It supports translating between numerous languages. Speech service would be for spoken audio, and Text Analytics is for analysis (not translation).</p>"
+    },
+    {
+      "question": "<p>You need to implement a chatbot that can answer questions using your company's documentation (FAQs). Which Azure AI service is best suited for this?</p>",
+      "answer_options": [
+        "A. Azure AI Language - <em>Question Answering</em> (custom Q&A)",
+        "B. Azure AI Speech Bot Service",
+        "C. Azure AI Anomaly Detector",
+        "D. Azure AI Vision OCR"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>Azure AI Language service provides Custom Question Answering (formerly QnA Maker) to build a knowledge base from FAQ documents and answer natural language questions. This is the appropriate choice for a FAQ chatbot scenario.</p>"
+    },
+    {
+      "question": "<p>You want to generate spoken audio from text input (text-to-speech). Which Azure AI service would you use?</p>",
+      "answer_options": [
+        "A. Azure AI Speech service (Text-to-Speech)",
+        "B. Azure AI Speech to Text",
+        "C. Azure AI OpenAI",
+        "D. Azure AI Content Moderator"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>The Azure AI Speech service includes Text-to-Speech capability. You would send text and receive synthesized audio (using one of many available voices). Speech to Text is the reverse (speech recognition).</p>"
+    },
+    {
+      "question": "<p>Do you need to include the <code>Ocp-Apim-Subscription-Region</code> header when calling the Face API with a key?</p>",
+      "answer_options": [
+        "A. No – Face service endpoints are regional (the region is already in the custom subdomain of the endpoint URL)",
+        "B. Yes – it is required just like with Translator",
+        "C. Only if calling from outside Azure",
+        "D. Only if using a multi-service key"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>If you're using the Face API with its endpoint URL (which is region-specific, e.g., <code>myface.cognitiveservices.azure.com</code> in West Europe), you do not need a separate region header. That header is primarily needed for Translator's global endpoint or multi-service keys. Face uses regional endpoints, so just the key header is sufficient.</p>"
+    },
+    {
+      "question": "<p>You have two applications and want to track their Azure AI service usage separately (and use separate keys). How can you achieve this?</p>",
+      "answer_options": [
+        "A. Create two separate Azure AI service resources (each with its own keys and endpoint)",
+        "B. Use the primary and secondary key of one resource (one app on each key)",
+        "C. Use a multi-service resource and assign different keys to each app",
+        "D. This is not possible – usage is always aggregated by resource"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>To isolate and separately track usage (and to have separate credentials) for two applications, you should provision two cognitive service resources. Each resource will have its own endpoint and keys, and usage metrics will be per resource. Using the two keys of one resource to separate apps is not recommended because those keys share the same usage quotas and monitoring.</p>"
+    },
+    {
+      "question": "<p>If your application receives an HTTP <code>429 Too Many Requests</code> response from an Azure AI service, what does this signify and what should you do?</p>",
+      "answer_options": [
+        "A. It indicates you have hit a rate limit (throttling). You should implement retry logic with exponential backoff or consider upgrading the service tier for higher limits.",
+        "B. It means the service is down; retry immediately in a tight loop.",
+        "C. It indicates an authentication failure; try regenerating the keys.",
+        "D. It means your input data is too large; reduce the payload."
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>HTTP 429 means the service is throttling your requests because you've exceeded a quota or rate limit. The appropriate response is to back off and retry after a delay (and ideally implement exponential backoff). If 429s persist under normal load, you might need a higher tier or to distribute the load across resources. It's not an authentication or content-size issue, but a capacity issue.</p>"
+    },
+    {
+      "question": "<p>You are building a single-page web application that calls Azure Cognitive Services from the browser. How should you protect the service's API key?</p>",
+      "answer_options": [
+        "A. Have the web app call a backend or use an Azure AD token flow to call the service",
+        "B. Embed the key in the JavaScript code since it's client-side (it's fine over HTTPS)",
+        "C. Split the key and store it in two variables to hide it",
+        "D. Store the key in a client-side cookie"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>You should never expose your Cognitive Services keys in client-side code (JavaScript). Instead, implement a server-side proxy or use Azure AD authentication so the browser never sees the raw key. This ensures the key isn't leaked. Hiding it in the client (obfuscation) is not secure.</p>"
+    },
+    {
+      "question": "<p>When an Azure AI REST API call fails, how are error details typically returned to the client?</p>",
+      "answer_options": [
+        "A. In a JSON response body with an <code>error</code> object containing a code and message",
+        "B. Only via the HTTP status code (no response body)",
+        "C. In a special response header (e.g., x-ms-error)",
+        "D. They are only logged server-side and not returned"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>Cognitive Services return error details in the response body (JSON) when possible. The body typically contains an <code>error</code> object with a code and message explaining what went wrong. For example, you'll see codes like InvalidImageUrl or BadArgument with a message. This is in addition to the HTTP status code.</p>"
+    },
+    {
+      "question": "<p>You are calling the Azure AI Vision Analyze API with an image URL (rather than sending the image bytes). What <code>Content-Type</code> header should you use in this case?</p>",
+      "answer_options": [
+        "A. <code>application/json</code>",
+        "B. <code>application/octet-stream</code>",
+        "C. <code>multipart/form-data</code>",
+        "D. <code>text/plain</code>"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>When submitting an image via URL, you pass a JSON payload with the image URL, so the Content-Type must be <code>application/json</code>. By contrast, if you were uploading the image binary, then <code>application/octet-stream</code> (or multipart/form-data) would be appropriate.</p>"
+    },
+    {
+      "question": "<p>You receive a 401 Unauthorized error when calling the Custom Vision <em>Prediction</em> API. What is a common cause for this error?</p>",
+      "answer_options": [
+        "A. Using the wrong key (e.g., using the Training key instead of the Prediction key for inference)",
+        "B. Not using HTTPS for the API call",
+        "C. The image is too large in resolution",
+        "D. The prediction model must be published before use"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>A common reason for 401 with Custom Vision Prediction API is using the wrong key. Custom Vision resources provide separate keys for Training and Prediction endpoints. If you mistakenly use the training key when calling the prediction endpoint, you'll get an Unauthorized error. Always use the correct key for the API (and ensure your custom model is published, if applicable).</p>"
+    },
+    {
+      "question": "<p>When using <code>az cognitiveservices account create</code> to provision a resource, how can you suppress the confirmation prompt for terms and conditions?</p>",
+      "answer_options": [
+        "A. Include the <code>--yes</code> flag in the command",
+        "B. It's not possible to bypass the prompt",
+        "C. Pre-accept the terms in Azure Portal first",
+        "D. Use <code>--no-prompt</code>"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>The <code>--yes</code> (or <code>-y</code>) flag will bypass the interactive confirmation prompt when creating a cognitive service account via CLI. This is useful for automation or scripting scenarios.</p>"
+    },
+    {
+      "question": "<p>How many API keys does an Azure Cognitive Service resource provide by default, and why?</p>",
+      "answer_options": [
+        "A. Two keys, allowing you to rotate keys without downtime (use one key while regenerating the other)",
+        "B. One key, since having a backup isn't necessary",
+        "C. Three keys: one primary and two secondary for redundancy",
+        "D. Unlimited keys can be generated as needed"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>Each cognitive service resource comes with two keys (primary and secondary). This design is to enable key rotation: you can switch your applications to the secondary key while regenerating the primary key, and vice versa, to avoid interruption in service.</p>"
+    },
+    {
+      "question": "<p>Which Azure CLI command can list all Azure AI (Cognitive Services) resources in a given subscription or resource group?</p>",
+      "answer_options": [
+        "A. <code>az cognitiveservices account list</code> (with optional <code>-g</code> to filter by resource group)",
+        "B. <code>az cognitiveservices account show --all</code>",
+        "C. <code>az resource list --namespace Microsoft.CognitiveServices</code>",
+        "D. <code>az cognitiveservices list-accounts</code>"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p><code>az cognitiveservices account list</code> will list cognitive service accounts in your subscription (and you can add <code>-g MyResourceGroup</code> to filter by resource group). This enumerates all the cognitive service resources you have, such as Face, Translator, etc., in that scope.</p>"
+    },
+    {
+      "question": "<p>Which <code>--kind</code> value is used in CLI to create a Text Analytics (Language) resource?</p>",
+      "answer_options": [
+        "A. <code>TextAnalytics</code>",
+        "B. <code>LanguageService</code>",
+        "C. <code>AzureAI.Language</code>",
+        "D. <code>Text.Analysis</code>"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>The CLI kind for the Text Analytics service is <code>TextAnalytics</code>. This corresponds to the Azure Cognitive Service for language processing (text analytics).</p>"
+    },
+    {
+      "question": "<p>If you want to create a Speech Translation resource (speech-to-speech or speech-to-text translation) via CLI, which <code>--kind</code> should you specify?</p>",
+      "answer_options": [
+        "A. <code>SpeechTranslation</code>",
+        "B. <code>Speech.Translator</code>",
+        "C. <code>TranslatorSpeech</code>",
+        "D. <code>Speech</code> (Speech service covers translation)"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>The dedicated kind for the Speech Translation service is <code>SpeechTranslation</code>. This would be used to create a resource for real-time speech translation scenarios (distinct from a standard Speech or Translator resource).</p>"
+    },
+    {
+      "question": "<p>What <code>--kind</code> value is used to create a Custom Speech resource (for customized speech-to-text training)?</p>",
+      "answer_options": [
+        "A. <code>CustomSpeech</code>",
+        "B. <code>Speech.Custom</code>",
+        "C. <code>CustomSTT</code>",
+        "D. <code>Speech</code> with a custom model flag"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>The kind identifier for the Custom Speech service (used for training custom speech recognition models) is <code>CustomSpeech</code>. This is separate from a general Speech resource, specifically for the custom training functionality.</p>"
+    },
+    {
+      "question": "<p>You have domain-specific images you want to classify (with custom categories). What Azure AI service or feature should you use?</p>",
+      "answer_options": [
+        "A. Azure AI Custom Vision (train a custom image classification model with your labeled data)",
+        "B. Azure AI Vision (prebuilt image analysis)",
+        "C. Azure AI Face API",
+        "D. Azure AI Content Moderator"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>For custom image classification beyond the built-in tags, Azure AI Custom Vision allows you to train a model on your own categories. You supply example images for each category, train the model, and then use the Prediction API to classify new images.</p>"
+    },
+    {
+      "question": "<p>Which Azure AI service provides a machine learning-based API for personalizing content (choosing the best content or action for a user from several options)?</p>",
+      "answer_options": [
+        "A. Azure Personalizer service",
+        "B. Azure AI Content Moderator",
+        "C. Azure Metrics Advisor",
+        "D. Azure Bot Service"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>Azure Personalizer is a Cognitive Service that uses reinforcement learning to choose the best outcome (content, recommendation, etc.) for each user interaction. It is specifically designed for personalization scenarios (e.g., ranking news articles to show a user).</p>"
+    },
+    {
+      "question": "<p>Which Azure service should you use to build a search index that can ingest documents and apply AI skills (like OCR, entity recognition) to make the content searchable?</p>",
+      "answer_options": [
+        "A. Azure Cognitive Search (with AI enrichment skillsets)",
+        "B. Azure AI Knowledge Mining Service",
+        "C. Azure SQL Full-Text Search",
+        "D. Azure AI Vision with a custom index"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "<p>Azure Cognitive Search is the correct service for this scenario. It allows you to create search indexes and optionally define a skillset that uses Cognitive Services (OCR, key phrase extraction, etc.) to enrich the content during indexing. This process is often referred to as knowledge mining.</p>"
+    }
+  ]
+}

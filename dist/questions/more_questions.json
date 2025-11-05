@@ -1,0 +1,146 @@
+[
+    {
+      "question": "Using Azure CLI, you need to create an Azure AI Document Intelligence resource named FormProc1 in resource group AI-RG (region East US) with the free tier. Which values should you use for --kind and --sku?",
+      "answer_options": [
+        "A. --kind CognitiveServices --sku S0",
+        "B. --kind FormRecognizer --sku F0",
+        "C. --kind DocumentIntelligence --sku Free",
+        "D. --kind FormRecognizer --sku S1"
+      ],
+      "correct_answer_choice": "B",
+      "explanation": "Azure AI Document Intelligence (formerly Form Recognizer) uses kind \"FormRecognizer\"; the free tier is \"F0\". Reference: :contentReference[oaicite:0]{index=0}"
+    },
+    {
+      "question": "You want to regenerate the secondary key (Key2) for an existing Azure AI service resource named VisionSvc in resource group AI-RG using Azure CLI. Which command should you run?",
+      "answer_options": [
+        "A. az cognitiveservices account keys regenerate --name VisionSvc -g AI-RG --key-name key2",
+        "B. az cognitiveservices keys regenerate --name VisionSvc -g AI-RG --key-name secondary",
+        "C. az cognitiveservices account regenerate-keys --name VisionSvc -g AI-RG --key-name key2",
+        "D. az cognitiveservices account keys list --name VisionSvc -g AI-RG --key-name key2"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Use 'az cognitiveservices account keys regenerate' and specify '--key-name key2' (lowercase 'key1' or 'key2' only). Reference: :contentReference[oaicite:1]{index=1}"
+    },
+    {
+      "question": "You plan to run the Azure AI Vision Read OCR container locally (intermittent connectivity). Which environment variables must be set for the container to start?",
+      "answer_options": [
+        "A. EULA, billing, apiKey",
+        "B. API_KEY, VisionEndpoint, Location",
+        "C. ACCEPT_EULA, subscriptionKey, endpointRegion",
+        "D. OCP_APIM_KEY, billingUri, region"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Azure AI service containers require EULA=accept, billing=<resource endpoint URI>, and apiKey=<resource key>. Reference: :contentReference[oaicite:2]{index=2}"
+    },
+    {
+      "question": "An Azure AI Document Intelligence (Form Recognizer) container fails to start with: \"The EULA, Billing, and ApiKey values must be specified\". What should you do?",
+      "answer_options": [
+        "A. Set EULA=accept, billing, and apiKey environment variables, then restart the container.",
+        "B. Only set VisionEndpoint; EULA and apiKey are optional for local runs.",
+        "C. Increase container CPU and memory limits.",
+        "D. Regenerate the Cognitive Services keys; the container picks them up automatically."
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "You must accept the EULA and provide billing and apiKey environment variables; otherwise the container will not start. Reference: :contentReference[oaicite:3]{index=3}"
+    },
+    {
+      "question": "You need object detection (with bounding boxes) and an image caption in a single call. Which service/feature should you use?",
+      "answer_options": [
+        "A. Azure AI Vision – Image Analysis 4.0 API",
+        "B. Custom Vision object detection plus a separate captioning call",
+        "C. Azure AI Video Indexer",
+        "D. Face API plus Text Analytics"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Image Analysis 4.0 can return objects (with boxes) and captions in one request. Reference: :contentReference[oaicite:4]{index=4}"
+    },
+    {
+      "question": "In Image Analysis 4.0, how do you request object detection in your analysis?",
+      "answer_options": [
+        "A. It’s always on by default.",
+        "B. Include VisualFeatures.Objects in the request options.",
+        "C. Call a dedicated /detectObjects endpoint.",
+        "D. Use the query parameter &features=objects"
+      ],
+      "correct_answer_choice": "B",
+      "explanation": "Select required features explicitly; add VisualFeatures.Objects to receive object-detection output. Reference: :contentReference[oaicite:5]{index=5}"
+    },
+    {
+      "question": "You’re building a multilingual, speech-enabled support bot: users speak, the bot interprets the question, finds an answer in a knowledge base, then responds with speech. Which combination fits best?",
+      "answer_options": [
+        "A. Azure AI Speech (STT & TTS) + Azure AI Language (CLU) + Azure AI Language (Custom Question Answering)",
+        "B. Azure AI Vision + Azure OpenAI",
+        "C. Translator + SQL Database + Custom Vision",
+        "D. Azure Bot Service alone (no other services)"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Use Speech for STT/TTS, CLU for intent, and Custom Question Answering for the KB-driven responses. Reference: :contentReference[oaicite:6]{index=6}"
+    },
+    {
+      "question": "When calling the Azure AI Translator Text REST API to translate text, how should you provide your key and which method should you use?",
+      "answer_options": [
+        "A. Use header Ocp-Apim-Subscription-Key with a POST request",
+        "B. Use Authorization: Bearer <key> in a GET request",
+        "C. Use ?subscription-key=<key> query parameter in a GET request",
+        "D. Use header api-key with a PUT request"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Translator expects the subscription key in 'Ocp-Apim-Subscription-Key'; translation requests are typically POST with body content. Reference: :contentReference[oaicite:7]{index=7}"
+    },
+    {
+      "question": "You trained a Custom Vision classification model and want to run it on-prem via Docker. Which option correctly describes the necessary steps?",
+      "answer_options": [
+        "A. Export the model in a supported format (e.g., ONNX/TensorFlow) and use the Microsoft Container Registry Custom Vision image to host it.",
+        "B. Provide your training key as CV_KEY to the container; exporting is optional.",
+        "C. Accept EULA and supply billing endpoint/key like other Cognitive Services containers.",
+        "D. Upload the model to Azure Functions; the container pulls it automatically."
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Export the trained model for edge use and run it with the Custom Vision container image from MCR. Billing/EULA flow differs from other Cognitive Services containers. Reference: :contentReference[oaicite:8]{index=8}"
+    },
+    {
+      "question": "Azure Content Safety Analyze Text returns {\"Hate\": {\"severity\": 2}} for an input. If your policy blocks medium-and-above, what should your app do?",
+      "answer_options": [
+        "A. Block or moderate the content because severity 2 indicates harmful hate content.",
+        "B. Allow the content; only severity 3 should be blocked.",
+        "C. Re-run the request with a lower temperature.",
+        "D. Ignore the score and display the text as-is."
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "A severity of 2 is typically treated as harmful content; block or moderate per policy. Reference: :contentReference[oaicite:9]{index=9}"
+    },
+    {
+      "question": "Before you can create and use Azure OpenAI resources in your subscription, what must you do?",
+      "answer_options": [
+        "A. Nothing—Azure OpenAI is open to all subscriptions by default.",
+        "B. Apply for access and receive Microsoft approval to use Azure OpenAI.",
+        "C. Only register the resource provider Microsoft.OpenAI; no other steps.",
+        "D. Increase Cognitive Services limits; approval is automatic."
+      ],
+      "correct_answer_choice": "B",
+      "explanation": "Azure OpenAI access is gated; you must request and receive approval before creating resources. Reference: :contentReference[oaicite:10]{index=10}"
+    },
+    {
+      "question": "Which Azure CLI command correctly creates an Azure OpenAI resource named OpenAI1 in AI-RG (West Europe)?",
+      "answer_options": [
+        "A. az cognitiveservices account create -n OpenAI1 -g AI-RG -l westeurope --kind OpenAI --sku S0",
+        "B. az openai create -n OpenAI1 -g AI-RG -l westeurope --model GPT-4",
+        "C. az cognitiveservices account create -n OpenAI1 -g AI-RG -l westeurope --kind AzureOpenAI --sku Standard",
+        "D. az cognitiveservices openai create --name OpenAI1 --resource-group AI-RG --location westeurope --sku S0"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Use 'az cognitiveservices account create' with '--kind OpenAI' and a valid SKU like S0. Reference: :contentReference[oaicite:11]{index=11}"
+    },
+    {
+      "question": "You deployed a model named GPT35-Turbo in Azure OpenAI. With API version 2023-05-15 and endpoint https://openai1.openai.azure.com/, which REST URL should you use for completions?",
+      "answer_options": [
+        "A. https://openai1.openai.azure.com/openai/deployments/GPT35-Turbo/completions?api-version=2023-05-15",
+        "B. https://openai1.openai.azure.com/openai/models/GPT35-Turbo?api-version=2023-05-15",
+        "C. https://api.openai.com/v1/engines/GPT35-Turbo/completions",
+        "D. https://openai1.openai.azure.com/deployments/completions/GPT35-Turbo?api-version=2023-05-15"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Azure OpenAI uses '/openai/deployments/{deployment-name}/completions?api-version=…'. Reference: :contentReference[oaicite:12]{index=12}"
+    }
+  ]
+  

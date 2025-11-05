@@ -1,0 +1,482 @@
+[
+    {
+      "id": 1,
+      "question": "You are deploying a new Azure AI resource that must support Computer Vision, Text Analytics, and Speech services using a single endpoint and key for simplified management and consolidated billing. Which 'kind' value should you specify in the REST API request body when creating the resource?",
+      "answer_options": [
+        "A. \"ComputerVision\"",
+        "B. \"TextAnalytics\"",
+        "C. \"CognitiveServices\"",
+        "D. \"SpeechServices\""
+      ],
+      "correct_answer_choice": "C",
+      "explanation": "To use a single key and endpoint for multiple Azure AI services (Computer Vision, Text Analytics, Speech), you must create a multi-service resource, which uses the kind \"CognitiveServices\". The standard pricing tier for a multi-service resource is S0."
+    },
+    {
+      "id": 2,
+      "question": "An Azure AI Engineer needs to restrict access to an Azure AI Vision resource so that it is only available from virtual machines within a specific Virtual Network (VNet), while still allowing monitoring and management from Azure services. What configuration should be used?",
+      "answer_options": [
+        "A. Configure the resource’s networking settings to allow access only from selected VNets and private endpoints.",
+        "B. Regenerate the API key daily and ensure it is never stored in plain text.",
+        "C. Use Azure Key Vault to store the key and disable public access.",
+        "D. Set up Role-Based Access Control (RBAC) for data-plane operations only."
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Restricting access to a specific Virtual Network is achieved by configuring the networking settings of the Azure AI resource, specifically by enabling access only from selected Virtual Networks and optionally using Private Endpoints."
+    },
+    {
+      "id": 3,
+      "question": "You need to receive an alert if an Azure AI Search indexer fails more than three times in a 24-hour period. Which Azure Monitor configuration sequence should you perform?",
+      "answer_options": [
+        "A. Configure an Azure Monitor action group, create a metric alert for indexer failures, select the Azure AI Search Indexer signal.",
+        "B. Select the Azure AI Search Indexer signal, configure an action group, and scale the service to S3 tier.",
+        "C. Configure a metric alert for indexer failures, select the Azure AI Search Indexer signal, and configure an Azure Monitor action group.",
+        "D. Create a resource health alert rule and link it to a metric alert."
+      ],
+      "correct_answer_choice": "C",
+      "explanation": "To set up an alert: first, define the condition (metric alert for indexer failures); second, specify what resource is being monitored (the indexer signal); and third, define how the alert will notify personnel (the action group)."
+    },
+    {
+      "id": 4,
+      "question": "As part of developing a public identity-verification system using Computer Vision, which action specifically addresses the Fairness principle of Responsible AI?",
+      "answer_options": [
+        "A. Implement geo-fencing to restrict use to specific regions.",
+        "B. Encrypt training data using Azure Key Vault.",
+        "C. Benchmark model accuracy across demographic groups to detect performance disparities.",
+        "D. Implement a content filter for hate speech detection."
+      ],
+      "correct_answer_choice": "C",
+      "explanation": "Fairness in AI requires ensuring that models do not exhibit systemic bias against particular groups. Benchmarking performance across demographics is the primary way to identify and mitigate these disparities."
+    },
+    {
+      "id": 5,
+      "question": "When initializing the Text Analytics SDK client in Python to use Key Phrase Extraction, which credential argument should be passed to the TextAnalyticsClient constructor?",
+      "answer_options": [
+        "A. key=environ['KEY']",
+        "B. credential",
+        "C. client_secret",
+        "D. access_token"
+      ],
+      "correct_answer_choice": "B",
+      "explanation": "When initializing an Azure AI Service client using the Python SDK, the AzureKeyCredential object (created with the raw key) is passed directly to the client constructor via the credential parameter."
+    },
+    {
+      "id": 6,
+      "question": "A custom Computer Vision model must run on an edge device with intermittent connectivity while ensuring low-latency predictions. Which deployment strategy meets these requirements?",
+      "answer_options": [
+        "A. Deploy the model to an Azure App Service with a VPN connection.",
+        "B. Deploy the model to an Azure Container Instance.",
+        "C. Deploy the model to an Azure AI Service container running on Azure IoT Edge.",
+        "D. Deploy the model using Azure Functions with a consumption plan."
+      ],
+      "correct_answer_choice": "C",
+      "explanation": "Azure AI service containers running on Azure IoT Edge allow services like Computer Vision to run locally, ensuring low latency and resilience to intermittent connectivity."
+    },
+    {
+      "id": 7,
+      "question": "You are designing a generative AI solution in Azure AI Foundry that must handle summarization, content generation, and chat applications with high-quality output as a priority. Which model family should you choose?",
+      "answer_options": [
+        "A. Curie series models",
+        "B. GPT-4 series models",
+        "C. Babbage series models",
+        "D. Davinci series models"
+      ],
+      "correct_answer_choice": "B",
+      "explanation": "GPT-4 models are designed for high-quality reasoning, summarization, and general content generation tasks, making them the best fit when quality is prioritised over cost."
+    },
+    {
+      "id": 8,
+      "question": "You are building a Retrieval Augmented Generation (RAG) system using Azure OpenAI Service and Azure AI Search. What is the correct order of operations for the system's execution flow?",
+      "answer_options": [
+        "A. Submit query → Retrieve documents → Combine into prompt → Send to LLM → Generate grounded response",
+        "B. Combine prompt → Submit to LLM → Retrieve documents → Generate grounded response",
+        "C. Submit query → Generate response → Search documents → Add feedback",
+        "D. Retrieve documents → Generate final output → Send prompt → Submit query"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "RAG flow: (1) user submits query, (2) documents are retrieved, (3) they are combined with the query, (4) sent to the LLM, (5) the grounded response is generated."
+    },
+    {
+      "id": 9,
+      "question": "You need to enable an Azure OpenAI model to analyse images alongside text prompts within a generative AI application. Which capability should you use?",
+      "answer_options": [
+        "A. GPT-4 with Vision (e.g., GPT-4o or GPT-4-turbo)",
+        "B. Azure AI Video Indexer",
+        "C. Azure AI Custom Vision preprocessing",
+        "D. Azure AI Search vector store"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Multimodal capabilities require models like GPT-4 with Vision (GPT-4o or GPT-4-turbo) which can process and reason about both text and image inputs."
+    },
+    {
+      "id": 10,
+      "question": "You want to ensure an Azure OpenAI GPT model answers only using the provided context, avoiding speculation. Which prompt engineering technique should be used?",
+      "answer_options": [
+        "A. Grounding or contextual prompting",
+        "B. Zero-shot prompting",
+        "C. Chain-of-thought prompting",
+        "D. Few-shot prompting"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Grounding (contextual) prompting ensures the model uses only the supplied data, preventing hallucination and reliance on external knowledge."
+    },
+    {
+      "id": 11,
+      "question": "Your generative AI app incurs high token usage. How can you reduce costs while maintaining quality for short, simple queries?",
+      "answer_options": [
+        "A. Implement model switching to use cheaper, faster models like GPT-3.5-turbo for simple tasks and GPT-4 for complex reasoning.",
+        "B. Deploy all workloads to Azure Kubernetes Service for cheaper infrastructure.",
+        "C. Increase the max_tokens parameter to reduce the number of API calls.",
+        "D. Use only GPT-4 for all requests to guarantee response quality."
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Model switching enables cost optimisation by assigning simpler tasks to cheaper models while reserving premium models for complex reasoning."
+    },
+    {
+      "id": 12,
+      "question": "You are calling the Azure OpenAI REST API to summarise factual reports and need deterministic output. Which parameter should be set to a low value (near 0)?",
+      "answer_options": [
+        "A. temperature",
+        "B. top_p",
+        "C. n",
+        "D. frequency_penalty"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "The temperature parameter controls randomness. A low temperature (e.g., 0.1) yields deterministic, factual outputs ideal for summarisation."
+    },
+    {
+      "id": 13,
+      "question": "You have fine-tuned a GPT-3.5 model for a customer-support chatbot. Which Azure resource must be created to host and expose it for API consumption?",
+      "answer_options": [
+        "A. Azure AI Foundry instance",
+        "B. Azure OpenAI Deployment",
+        "C. Azure Machine Learning Workspace",
+        "D. Azure AI Search Indexer"
+      ],
+      "correct_answer_choice": "B",
+      "explanation": "Azure OpenAI Deployments are required to host and expose standard or fine-tuned models via API endpoints."
+    },
+    {
+      "id": 14,
+      "question": "You are designing an agentic AI solution in Azure AI Foundry that must perform complex, multi-step tasks such as booking meetings by calling external APIs. Which component enables the agent to connect its reasoning to external systems?",
+      "answer_options": [
+        "A. Custom Tools or Functions",
+        "B. Azure Cognitive Search indexers",
+        "C. Embedded vector database",
+        "D. RAG pipeline"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Agentic AI solutions rely on LLM reasoning combined with custom tools or functions that perform external actions such as database queries or API calls."
+    },
+    {
+      "id": 15,
+      "question": "An AI Engineer needs a framework to manage prompt sequencing, tool usage, memory, and state for a goal-oriented agent. Which type of framework should they use?",
+      "answer_options": [
+        "A. PyTorch",
+        "B. Orchestration library such as Semantic Kernel or LangChain",
+        "C. Azure Functions",
+        "D. FastAPI"
+      ],
+      "correct_answer_choice": "B",
+      "explanation": "Agent orchestration frameworks like Semantic Kernel or LangChain manage prompt flow, memory, and tool invocation in complex agent architectures."
+    },
+    {
+      "id": 16,
+      "question": "You are using Azure AI Foundry to create, test, and deploy a generative AI copilot. Which is the correct order of steps to finalise the agent’s logic after selecting core models and tools?",
+      "answer_options": [
+        "A. Define capabilities and tools → Test and evaluate → Deploy agent and services → Integrate into target application",
+        "B. Integrate into application → Deploy agent → Test logic → Define tools",
+        "C. Deploy first → Integrate → Evaluate → Define tools",
+        "D. Test first → Define tools → Deploy → Integrate"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "The logical flow: define tools and capabilities, test and evaluate for goal achievement, deploy necessary services, and finally integrate into the application."
+    },
+    {
+      "id": 17,
+      "question": "An AI Engineer needs to store and query vector embeddings generated by an LLM using Azure Database for PostgreSQL. Which extension should they enable?",
+      "answer_options": [
+        "A. pgvector",
+        "B. PostGIS",
+        "C. pg_buffercache",
+        "D. pg_hba.conf"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "The pgvector extension allows PostgreSQL to store and query vector embeddings efficiently, enabling similarity search and vector retrieval capabilities."
+    },
+    {
+      "id": 18,
+      "question": "In Microsoft Copilot Studio, a low-code developer wants to extend a custom copilot to call external APIs. Which component should be used?",
+      "answer_options": [
+        "A. Actions or Plugins",
+        "B. Topics",
+        "C. Generative Answers",
+        "D. Flows"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Actions or Plugins enable external API integration in Copilot Studio, allowing the copilot to perform actions beyond its internal logic."
+    },
+    {
+      "id": 19,
+      "question": "An AI Engineer must monitor an agent’s latency, token consumption, and error rates in production. Which Azure service should be used for observability and performance tracking?",
+      "answer_options": [
+        "A. Azure Policy",
+        "B. Azure Application Insights (part of Azure Monitor)",
+        "C. Azure Storage Account",
+        "D. Azure Data Factory"
+      ],
+      "correct_answer_choice": "B",
+      "explanation": "Azure Application Insights is used to collect telemetry, monitor performance, and visualise metrics for deployed AI agents and applications."
+    },
+    {
+      "id": 20,
+      "question": "A developer must process 1,000 images stored in Azure Blob Storage using Python. Speed and reliability are critical. Which approach is recommended for high-volume, production-grade processing?",
+      "answer_options": [
+        "A. Use the Azure AI Vision SDK for built-in authentication and asynchronous handling.",
+        "B. Use Azure Logic Apps connectors for image processing.",
+        "C. Make direct REST API calls to control HTTP headers manually.",
+        "D. Use Azure CLI subprocess calls to process each image."
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "SDKs are preferred for production because they handle authentication, retries, and async operations efficiently—especially for large-scale image workloads."
+    },
+    {
+      "id": 21,
+      "question": "You are calling the Azure AI Vision REST API to detect objects in an image. Which value should you specify for the 'visualFeatures' parameter to retrieve detected objects?",
+      "answer_options": [
+        "A. Tags",
+        "B. Categories",
+        "C. Objects",
+        "D. Descriptions"
+      ],
+      "correct_answer_choice": "C",
+      "explanation": "To detect and return bounding boxes and object labels, use 'visualFeatures=Objects' in the Vision API request."
+    },
+    {
+      "id": 22,
+      "question": "You trained a Custom Vision model to classify industrial parts and must deploy it on a Raspberry Pi for low-latency inference. Which export format should be selected?",
+      "answer_options": [
+        "A. ONNX format",
+        "B. TensorFlow Lite (TFLite)",
+        "C. Core ML format",
+        "D. Docker container image"
+      ],
+      "correct_answer_choice": "B",
+      "explanation": "TensorFlow Lite (TFLite) provides optimised performance on lightweight edge devices such as Raspberry Pi."
+    },
+    {
+      "id": 23,
+      "question": "You need to extract insights such as faces, people, and events from a collection of training videos. Which Azure service should you use?",
+      "answer_options": [
+        "A. Azure AI Video Indexer",
+        "B. Azure AI Custom Vision",
+        "C. Azure AI Computer Vision",
+        "D. Azure AI Face API"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Azure AI Video Indexer is designed for video content analysis, extracting faces, speech, and time-based metadata from videos."
+    },
+    {
+      "id": 24,
+      "question": "A company needs to identify specific employees from a set of registered faces, accounting for rotation and lighting variations. Which Azure AI Face API operation should be used?",
+      "answer_options": [
+        "A. Face Identify",
+        "B. Face Detection",
+        "C. Face Find Similar",
+        "D. Face Verification"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "The Face Identify operation matches an input face against a predefined person group, allowing identification across known individuals."
+    },
+    {
+      "id": 25,
+      "question": "You must automatically filter user-uploaded images for adult or offensive content before further processing. Which Azure service provides pre-trained models for this purpose?",
+      "answer_options": [
+        "A. Azure AI Custom Vision",
+        "B. Azure AI Text Analytics",
+        "C. Azure AI Content Moderator",
+        "D. Azure AI Personalizer"
+      ],
+      "correct_answer_choice": "C",
+      "explanation": "Azure AI Content Moderator provides pre-trained models to detect adult, racy, or offensive content in both images and text."
+    },
+    {
+      "id": 26,
+      "question": "When deploying a local container instance of Azure Computer Vision, which Docker parameter defines the local port mapping for external access?",
+      "answer_options": [
+        "A. --memory 4g",
+        "B. -e 'ApiKey'",
+        "C. -p 6000:5000",
+        "D. -e 'Billing'"
+      ],
+      "correct_answer_choice": "C",
+      "explanation": "The '-p 6000:5000' flag maps the container’s internal port to the host’s external port, enabling local access to the service."
+    },
+    {
+      "id": 27,
+      "question": "You are updating a LUIS model programmatically with new utterances using the Python SDK. What is the correct sequence of method calls to train and publish the model?",
+      "answer_options": [
+        "A. client.train.train_version(), client.train.get_status(), client.publish.publish()",
+        "B. client.publish.publish(), client.train.train_version(), client.train.get_status()",
+        "C. client.apps.create(), client.publish.publish(), client.train.train_version()",
+        "D. client.train.get_status(), client.apps.create(), client.publish.publish()"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "After updating a LUIS model, it must be trained using train_version(), monitored with get_status() until completion, and then published using publish()."
+    },
+    {
+      "id": 28,
+      "question": "A chatbot must handle intents, FAQ responses, and casual conversation. Which Azure component should be used to route between a QnA knowledge base and a LUIS model?",
+      "answer_options": [
+        "A. Dispatch Tool or Orchestration workflow",
+        "B. Azure AI Translator",
+        "C. Azure AI Search",
+        "D. Text Analytics Entity Recognition"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "The Dispatch Tool (or Orchestration workflow) routes utterances to the appropriate NLP model, whether it's LUIS for intents or QnA for FAQ responses."
+    },
+    {
+      "id": 29,
+      "question": "You are using the Text Analytics REST API to perform sentiment analysis on a batch of reviews. Which path segment should be appended to the endpoint URL?",
+      "answer_options": [
+        "A. sentiment",
+        "B. keyPhrases",
+        "C. entities/health",
+        "D. language"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "The '/sentiment' path segment specifies sentiment analysis in the Text Analytics REST API endpoint."
+    },
+    {
+      "id": 30,
+      "question": "A global organisation requires real-time text translation between English and Japanese for live chats. Which Azure service provides this functionality while maintaining context across conversation turns?",
+      "answer_options": [
+        "A. Azure AI Translator",
+        "B. Azure AI LUIS",
+        "C. Azure AI Speech",
+        "D. Azure AI Text Analytics"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Azure AI Translator supports real-time, context-aware translation between multiple languages, ideal for conversational scenarios."
+    },
+    {
+      "id": 31,
+      "question": "You are analysing legal documents to automatically identify people, organisations, and locations. Which NLP technique should be used?",
+      "answer_options": [
+        "A. Sentiment Analysis",
+        "B. Named Entity Recognition (NER)",
+        "C. Key Phrase Extraction",
+        "D. Text Summarisation"
+      ],
+      "correct_answer_choice": "B",
+      "explanation": "Named Entity Recognition (NER) identifies and categorises structured entities such as people, places, and organisations in text."
+    },
+    {
+      "id": 32,
+      "question": "A retailer wants to categorise incoming customer emails into custom labels like 'Refund Request' and 'Delivery Complaint'. Which Azure AI Language capability should be used?",
+      "answer_options": [
+        "A. Custom Text Classification",
+        "B. Custom Named Entity Recognition",
+        "C. Azure AI Translator",
+        "D. Azure AI Immersive Reader"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Custom Text Classification allows creating models that assign user-defined categories to text, making it ideal for sorting emails."
+    },
+    {
+      "id": 33,
+      "question": "You are using the Text Analytics API to detect the language of user input. In the response JSON, which field contains the language code (for example, 'en' for English)?",
+      "answer_options": [
+        "A. iso6391Name",
+        "B. locale",
+        "C. languageCode",
+        "D. detectedText"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "The 'iso6391Name' field in the API response provides the detected language code according to the ISO 639-1 standard."
+    },
+    {
+      "id": 34,
+      "question": "Your company wants to automate the processing of complex forms such as W-9s and medical claims to extract fields like names, dates, and amounts. Which Azure service should you use?",
+      "answer_options": [
+        "A. Azure AI Document Intelligence (Custom Models)",
+        "B. Azure AI Computer Vision OCR",
+        "C. Azure AI Text Analytics Key Phrase Extraction",
+        "D. Azure AI Search Indexers"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Azure AI Document Intelligence (formerly Form Recognizer) is designed for structured information extraction from complex documents using custom or prebuilt models."
+    },
+    {
+      "id": 35,
+      "question": "You are analysing invoices using the Azure Document Intelligence REST API. Which model ID should be used in the endpoint to apply the invoice model?",
+      "answer_options": [
+        "A. prebuilt-invoice",
+        "B. prebuilt-form",
+        "C. prebuilt-receipt",
+        "D. prebuilt-document"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Document Intelligence uses model IDs to specify analysis types. For invoices, the correct model ID is 'prebuilt-invoice'."
+    },
+    {
+      "id": 36,
+      "question": "What is the primary goal of knowledge mining solutions built with Azure AI Search?",
+      "answer_options": [
+        "A. Transform unstructured data into searchable, structured, and actionable insights.",
+        "B. Train custom machine learning models for predictive analytics.",
+        "C. Stream real-time data into event hubs.",
+        "D. Build autonomous agentic AI applications."
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Knowledge mining turns unstructured data like documents or PDFs into searchable, enriched content, enabling discovery of actionable insights."
+    },
+    {
+      "id": 37,
+      "question": "You are configuring an Azure AI Search indexer to extract content and apply AI enrichment using Computer Vision. Which component defines the enrichment pipeline?",
+      "answer_options": [
+        "A. Skillset",
+        "B. Data Source",
+        "C. Index",
+        "D. Indexer"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "The skillset in Azure AI Search defines the sequence of enrichment steps—built-in or custom skills—that process and transform the data."
+    },
+    {
+      "id": 38,
+      "question": "To improve search relevance in a RAG system, you need to convert text into vector embeddings before indexing. Which Azure service provides this capability?",
+      "answer_options": [
+        "A. Azure OpenAI Embedding Model",
+        "B. Azure AI Translator",
+        "C. Azure AI Computer Vision",
+        "D. Azure AI Document Intelligence"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Azure OpenAI Embedding Models generate dense vector representations of text for semantic search and similarity retrieval."
+    },
+    {
+      "id": 39,
+      "question": "You need to add a custom skill with proprietary logic to your Azure AI Search enrichment pipeline. Which two technologies should be used together?",
+      "answer_options": [
+        "A. Host the logic in Azure Functions or Web Apps, then reference it via an HTTP endpoint in the skillset JSON.",
+        "B. Store the logic in Azure Blob Storage and call it from a skillset.",
+        "C. Use Azure Policy to manage access and call restrictions.",
+        "D. Define the logic inside the index schema itself."
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Custom skills are hosted as callable REST APIs (e.g., Azure Functions or Web Apps) and referenced in the skillset JSON via their HTTP endpoint."
+    },
+    {
+      "id": 40,
+      "question": "Thousands of scanned PDFs containing both text and images must be indexed in Azure AI Search. Which Azure service should be used in the skillset to extract all text content, including from images?",
+      "answer_options": [
+        "A. Azure AI Document Intelligence (Layout or Read model)",
+        "B. Azure AI Translator",
+        "C. Azure AI Personalizer",
+        "D. Azure AI LUIS"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Azure AI Document Intelligence with the Layout or Read model extracts text from complex, scanned PDFs, including embedded text within images."
+    }
+]
