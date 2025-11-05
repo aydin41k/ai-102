@@ -445,7 +445,7 @@ function App() {
             <div className="question-header">
               <span className="question-number-badge">Question {currentQuestionIndex + 1} of {totalQuestions}</span>
               <button 
-                className="danger-button"
+                className="danger-button hidden"
                 onClick={handleRemoveQuestion}
                 style={{ marginLeft: '1rem' }}
                 title="Remove this question permanently"
