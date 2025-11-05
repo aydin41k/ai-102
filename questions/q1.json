@@ -1,0 +1,431 @@
+[
+  {
+    "question": "<p>According to the AI-102 course audience profile, which programming languages should a software engineer be familiar with to build and deploy AI solutions leveraging Azure AI services?</p>",
+    "answer_options": [
+      "A. Java and C++",
+      "B. C# or Python",
+      "C. PowerShell and Bash",
+      "D. R and Scala"
+    ],
+    "correct_answer_choice": "B",
+    "explanation": "<p>The audience profile for the AI-102 course indicates that software engineers concerned with building, managing, and deploying AI solutions should be familiar with C# or Python.</p>"
+  },
+  {
+    "question": "<p>Which of the following topics is explicitly assessed on the Microsoft Certified: Azure AI Engineer Associate exam (AI-102)?</p>",
+    "answer_options": [
+      "A. Implementing IoT Edge solutions",
+      "B. Implementing natural language processing solutions",
+      "C. Designing and implementing network topology",
+      "D. Managing SQL Server databases"
+    ],
+    "correct_answer_choice": "B",
+    "explanation": "<p>The skills assessed on the AI-102 exam include implementing natural language processing solutions, along with generative AI, computer vision, agentic, and knowledge mining solutions.</p>"
+  },
+  {
+    "question": "<p>A company needs to build a chatbot that supports three functions: understanding conversational intent (chit-chat), querying structured data (knowledge base), and supporting multiple languages, while automatically selecting the most appropriate language model. What combination of services should be integrated into the chatbot?</p>",
+    "answer_options": [
+      "A. Translator, Speech, and Dispatch",
+      "B. Language Understanding, Text Analytics, and QnA Maker",
+      "C. QnA Maker, Language Understanding, and Dispatch",
+      "D. Text Analytics, Translator, and Dispatch"
+    ],
+    "correct_answer_choice": "C",
+    "explanation": "<p>To support chit-chat, knowledge base, and automatically select the best language model, the chatbot should integrate QnA Maker, Language Understanding, and Dispatch.</p>"
+  },
+  {
+    "question": "<p>A company wants to reduce the time employees spend logging receipts by automatically extracting top-level information, such as the vendor and transaction total, from English receipts. Which Azure service should be used to minimize development effort?</p>",
+    "answer_options": [
+      "A. Computer Vision",
+      "B. Custom Vision",
+      "C. Form Recognizer",
+      "D. Personalizer"
+    ],
+    "correct_answer_choice": "C",
+    "explanation": "<p>Form Recognizer is the appropriate Azure service for extracting top-level information from receipts, such as the vendor and transaction total, and minimizes development effort.</p>"
+  },
+  {
+    "question": "<p>An Azure AI engineer is creating a new resource intended for sentiment analysis and optical character recognition (OCR). The requirements state that the solution must use a single key and endpoint for multiple services and consolidate billing for future services. What type of resource is needed?</p>",
+    "answer_options": [
+      "A. A separate Cognitive Service instance for each function (Text Analytics and Computer Vision)",
+      "B. A Language Understanding (LUIS) authoring resource",
+      "C. A multi-service Cognitive Services resource",
+      "D. An Azure Machine Learning Workspace"
+    ],
+    "correct_answer_choice": "C",
+    "explanation": "<p>To use a single key and endpoint for multiple services (sentiment analysis and OCR) and consolidate billing while supporting future services like Computer Vision, a multi-service Cognitive Services resource is required (implied by the Hotspot scenario in Question #5).</p>"
+  },
+  {
+    "question": "<p>Which of the following activities is a core responsibility of a Microsoft Azure AI engineer during the development phases of AI solutions?</p>",
+    "answer_options": [
+      "A. Defining network security groups (NSGs)",
+      "B. Performance tuning and monitoring",
+      "C. Managing data lakes and warehouses",
+      "D. Creating business intelligence reports"
+    ],
+    "correct_answer_choice": "B",
+    "explanation": "<p>The responsibilities of an Azure AI engineer include participating in all phases of AI solutions development, including requirements definition, design, development, deployment, integration, maintenance, performance tuning, and monitoring.</p>"
+  },
+  {
+    "question": "<p>Which platform is designed to provide a unified environment for AI development teams to design, customize, and manage AI applications and agents at scale, offering models, agents, tools, and safeguards?</p>",
+    "answer_options": [
+      "A. Microsoft Fabric",
+      "B. Azure SQL Database",
+      "C. Azure AI Foundry",
+      "D. Microsoft Copilot Studio"
+    ],
+    "correct_answer_choice": "C",
+    "explanation": "<p>Azure AI Foundry provides a unified platform of models, agents, tools, and safeguards for AI development teams to design, customize, and manage AI applications and agents at scale.</p>"
+  },
+  {
+    "question": "<p>A developer is looking to accelerate application development and improve code quality. Which tasks can they accomplish using GitHub Copilot?</p>",
+    "answer_options": [
+      "A. Managing deployment pipelines and infrastructure as code (IaC)",
+      "B. Interpreting and documenting code, authoring new code features, and refactoring/debugging code",
+      "C. Building and deploying scalable AI Apps on Azure Cosmos DB",
+      "D. Enhancing Microsoft Fabric analytics engineering skills"
+    ],
+    "correct_answer_choice": "B",
+    "explanation": "<p>Developers can use GitHub Copilot to interpret and document code, author new code features more efficiently, and refactor, debug, and test code.</p>"
+  },
+  {
+    "question": "<p>For a business or technical leader transforming an organization with Microsoft AI, what are the primary focuses of their learning path?</p>",
+    "answer_options": [
+      "A. Building scalable AI Apps on Azure Database for PostgreSQL",
+      "B. Planning, strategizing, and scaling AI projects in a responsible way",
+      "C. Debugging code using GitHub Copilot",
+      "D. Configuring Microsoft 365 Copilot security settings"
+    ],
+    "correct_answer_choice": "B",
+    "explanation": "<p>Business leaders' learning resources focus on adopting AI in their organizations, exploring planning, strategizing, and scaling AI projects in a responsible way.</p>"
+  },
+  {
+    "question": "<p>Which of the following is a key responsibility for an Azure AI Engineer regarding responsible AI?</p>",
+    "answer_options": [
+      "A. Performing threat modeling on infrastructure only.",
+      "B. Applying responsible AI principles.",
+      "C. Only defining requirements for data input.",
+      "D. Managing the organization's AI workload budget."
+    ],
+    "correct_answer_choice": "B",
+    "explanation": "<p>An Azure AI Engineer should be able to apply responsible AI principles.</p>"
+  },
+  {
+    "question": "<p>Which exam is specifically related to enhancing Microsoft Fabric analytics engineering skills?</p>",
+    "answer_options": [
+      "A. Exam DP-700",
+      "B. Exam DP-600",
+      "C. Exam AI-102",
+      "D. Exam SC-200"
+    ],
+    "correct_answer_choice": "B",
+    "explanation": "<p>The learning path for enhancing Microsoft Fabric analytics engineering skills helps prepare for Exam DP-600.</p>"
+  },
+  {
+    "question": "<p>A low-code developer is creating Power Platform solutions that incorporate AI. Which components will they learn to set up using Copilot?</p>",
+    "answer_options": [
+      "A. Azure Kubernetes Service and Azure Cosmos DB",
+      "B. Dataverse, Power Apps, and Automated Processes",
+      "C. Microsoft Purview and Microsoft Sentinel",
+      "D. Apache Spark and Azure Databricks"
+    ],
+    "correct_answer_choice": "B",
+    "explanation": "<p>Low-code developers learn to use Copilot to set up Dataverse, create Power Apps, and build Automated Processes.</p>"
+  },
+  {
+    "question": "<p>When preparing for the implementation of Microsoft 365 Copilot, what is the primary focus for IT professionals (administrators)?</p>",
+    "answer_options": [
+      "A. Designing scalable AI Apps on Azure SQL",
+      "B. Setting up the Microsoft 365 tenant for seamless future AI feature integration",
+      "C. Transforming data for AI solutions with Azure Databricks",
+      "D. Finding the best model for generative AI solutions using Azure AI Foundry"
+    ],
+    "correct_answer_choice": "B",
+    "explanation": "<p>IT professionals (admins) need content that helps ensure Microsoft 365 tenants are set up and configured for AI so that future AI features can be integrated seamlessly.</p>"
+  },
+  {
+    "question": "<p>An Azure AI Engineer should be experienced in developing solutions using REST APIs and SDKs for which types of solutions?</p>",
+    "answer_options": [
+      "A. Financial modeling and portfolio management",
+      "B. Generative AI, secure image processing, video processing, and natural language processing",
+      "C. Infrastructure automation and continuous deployment",
+      "D. Database optimization and caching strategies"
+    ],
+    "correct_answer_choice": "B",
+    "explanation": "<p>AI Engineers should be able to use REST APIs and SDKs to build secure image processing, video processing, natural language processing, knowledge mining, and generative AI solutions on Azure.</p>"
+  },
+  {
+    "question": "<p>The Microsoft Certified: Azure AI Engineer Associate certification is rated at which level?</p>",
+    "answer_options": [
+      "A. Beginner",
+      "B. Intermediate",
+      "C. Advanced",
+      "D. Expert"
+    ],
+    "correct_answer_choice": "B",
+    "explanation": "<p>Both the AI-102 course and the associated Azure AI Engineer Associate certification are rated at the Intermediate level.</p>"
+  },
+  {
+    "question": "<p>Which Azure service is specifically used by developers to build and integrate AI-driven agents and make the most of the latest agentic AI technologies?</p>",
+    "answer_options": [
+      "A. Azure Database for PostgreSQL",
+      "B. Azure AI Foundry",
+      "C. Azure SQL",
+      "D. Azure Cosmos DB"
+    ],
+    "correct_answer_choice": "B",
+    "explanation": "<p>Developers find out how to build and integrate AI-driven agents by using Azure AI Foundry.</p>"
+  },
+  {
+    "question": "<p>To build and scale intelligent applications using Azure SQL Database as the backend, what fundamental knowledge is required?</p>",
+    "answer_options": [
+      "A. Cloud fundamentals, securing and scaling APIs, and hosting web applications",
+      "B. Apache Spark and large data engineering workloads",
+      "C. Implementing large-scale lakehouse solutions using Microsoft Fabric",
+      "D. Creating custom copilots with Microsoft Copilot Studio"
+    ],
+    "correct_answer_choice": "A",
+    "explanation": "<p>Learning paths for building scalable AI Apps on Azure SQL cover cloud fundamentals, how to secure and scale APIs, host web applications, and use Azure SQL Database.</p>"
+  },
+  {
+    "question": "<p>What is the primary goal for a business user learning about AI in their daily work?</p>",
+    "answer_options": [
+      "A. Refactoring and debugging code with GitHub Copilot.",
+      "B. Unleashing their creativity and productivity with Microsoft Copilot.",
+      "C. Configuring security and compliance features in Microsoft 365 tenant.",
+      "D. Implementing large-scale data engineering solutions."
+    ],
+    "correct_answer_choice": "B",
+    "explanation": "<p>Business users aim to empower their productivity and creativity with AI tools. The learning path focuses on getting more done and unleashing creativity with Microsoft Copilot.</p>"
+  },
+  {
+    "question": "<p>A data scientist needs to identify the optimal model for a generative AI solution. What platform provides the necessary tools for model selection, deployment, and benchmarking?</p>",
+    "answer_options": [
+      "A. Microsoft Learn MCP Server",
+      "B. Azure Databricks",
+      "C. Azure AI Foundry and Azure OpenAI in Foundry Models",
+      "D. Azure Kubernetes Service"
+    ],
+    "correct_answer_choice": "C",
+    "explanation": "<p>Data scientists and developers find the best model for their generative AI solution by using Azure AI Foundry, which includes tools for deploying models, making selections, working with benchmarking tools, and using Azure OpenAI in Foundry Models.</p>"
+  },
+  {
+    "question": "<p>In their role, with whom does the Azure AI Engineer typically collaborate to build complete and secure end-to-end AI solutions?</p>",
+    "answer_options": [
+      "A. Solution architects, data scientists, data engineers, and infrastructure administrators",
+      "B. Security professionals and low-code developers only",
+      "C. Business users and business leaders only",
+      "D. Marketing specialists and finance officers"
+    ],
+    "correct_answer_choice": "A",
+    "explanation": "<p>The Azure AI Engineer works with solution architects, data scientists, data engineers, Internet of Things (IoT) specialists, infrastructure administrators, and other software developers.</p>"
+  },
+  {
+    "question": "<p>A Security Professional focusing on securing data in the age of AI would work with which combination of Microsoft services?</p>",
+    "answer_options": [
+      "A. Azure AI Foundry and Azure Databricks",
+      "B. Microsoft Purview, Microsoft Sentinel, and Microsoft Copilot for Security",
+      "C. Azure Database for PostgreSQL and Azure SQL",
+      "D. Dataverse, Power Apps, and Power Automate"
+    ],
+    "correct_answer_choice": "B",
+    "explanation": "<p>Security professionals learn to effectively manage, protect, and govern sensitive information by working with Microsoft Purview, Microsoft Sentinel, and Microsoft Copilot for Security.</p>"
+  },
+  {
+    "question": "<p>What is included in the foundational resources designed to help organizations build AI fluency?</p>",
+    "answer_options": [
+      "A. Advanced generative AI prompt engineering techniques",
+      "B. Learning what AI is, the services and technologies it includes, and responsible AI",
+      "C. Implementing CI/CD workflows for data pipelines",
+      "D. Managing multi-cloud environments"
+    ],
+    "correct_answer_choice": "B",
+    "explanation": "<p>Building AI fluency starts with strong foundations, including learning what AI is, the services and technologies it includes, responsible AI, and how to put AI to work.</p>"
+  },
+  {
+    "question": "<p>Which of the following skills is required for an AI Engineer working on Azure, according to the certification details?</p>",
+    "answer_options": [
+      "A. Knowledge of data storage options available in Azure",
+      "B. Expert ability to use Kubernetes networking policies",
+      "C. Certified in ITIL v4 framework",
+      "D. Experience deploying SAP HANA systems"
+    ],
+    "correct_answer_choice": "A",
+    "explanation": "<p>An Azure AI Engineer should understand the components that make up the Azure AI portfolio and the available data storage options.</p>"
+  },
+  {
+    "question": "<p>For business leaders, foundational Azure AI knowledge and skills include which key considerations?</p>",
+    "answer_options": [
+      "A. Creating custom copilots with Microsoft Copilot Studio",
+      "B. Advanced agentic AI integration",
+      "C. Cost management and security considerations",
+      "D. Running large data engineering workloads with Azure Databricks"
+    ],
+    "correct_answer_choice": "C",
+    "explanation": "<p>Business leaders start their AI transformation journey with foundational Azure AI knowledge and skills, including cost management and security considerations.</p>"
+  },
+  {
+    "question": "<p>Which service is used to transform data for AI and machine learning solutions, including experience with generative AI, data transformation, and pipeline implementation?</p>",
+    "answer_options": [
+      "A. Azure AI Foundry",
+      "B. Azure Databricks",
+      "C. Azure AI Services",
+      "D. Microsoft Purview"
+    ],
+    "correct_answer_choice": "B",
+    "explanation": "<p>Azure Databricks is used to transform data for AI solutions, covering data transformation, pipeline implementation, and machine learning solutions.</p>"
+  },
+  {
+    "question": "<p>As a low-code developer, how can you extend the functionality of Microsoft 365 Copilot?</p>",
+    "answer_options": [
+      "A. By writing C# code directly into the Copilot core engine.",
+      "B. By using Copilot Studio actions, building plugins, and connectors.",
+      "C. By deploying new models using Azure AI Foundry.",
+      "D. By running CI/CD workflows with Azure Databricks."
+    ],
+    "correct_answer_choice": "B",
+    "explanation": "<p>Low-code developers can extend Microsoft 365 Copilot by using Copilot Studio actions and learning about building plugins and connectors.</p>"
+  },
+  {
+    "question": "<p>What is the primary function of Azure AI Foundry?</p>",
+    "answer_options": [
+      "A. To provide a platform for relational database management.",
+      "B. To offer a unified platform of models, agents, tools, and safeguards for AI development teams.",
+      "C. To manage organization-wide security compliance policies.",
+      "D. To handle real-time intelligence and data analytics only."
+    ],
+    "correct_answer_choice": "B",
+    "explanation": "<p>Azure AI Foundry provides a unified platform of models, agents, tools, and safeguards for AI development teams.</p>"
+  },
+  {
+    "question": "<p>What complementary credentials does Microsoft offer to help individuals prove their AI skills, whether aligned to job roles or specific AI projects?</p>",
+    "answer_options": [
+      "A. Microsoft Certifications and ITIL Foundations",
+      "B. Microsoft Applied Skills and CompTIA A+",
+      "C. Microsoft Certifications and Microsoft Applied Skills",
+      "D. Microsoft Certifications and Cisco CCNA"
+    ],
+    "correct_answer_choice": "C",
+    "explanation": "<p>Microsoft Certifications and Microsoft Applied Skills are complementary credentials that help individuals prove their verifiable skill sets aligned to AI job roles or specific projects.</p>"
+  },
+  {
+    "question": "<p>What is the allocated time to complete the Microsoft Certified: Azure AI Engineer Associate assessment (Exam AI-102)?</p>",
+    "answer_options": [
+      "A. 60 minutes",
+      "B. 100 minutes",
+      "C. 150 minutes",
+      "D. 180 minutes"
+    ],
+    "correct_answer_choice": "B",
+    "explanation": "<p>Candidates will have 100 minutes to complete the assessment for Exam AI-102.</p>"
+  },
+  {
+    "question": "<p>When developers build and govern responsible AI apps and agents, their focus includes design, governance, and observation capabilities relating to which factors?</p>",
+    "answer_options": [
+      "A. Cost, latency, and throughput",
+      "B. Security, safety, and observability",
+      "C. Data warehousing, lakehouse integration, and ETL pipelines",
+      "D. Frontend interface, backend code, and API documentation"
+    ],
+    "correct_answer_choice": "B",
+    "explanation": "<p>Governing AI apps and agents involves design, governance, and observation with security, safety, and observability capabilities.</p>"
+  },
+  {
+    "question": "<p>Microsoft Copilot helps business users with which tasks in their learning path?</p>",
+    "answer_options": [
+      "A. Generating effective content, researching, and finding information.",
+      "B. Implementing knowledge mining and information extraction solutions.",
+      "C. Using Azure AI Services to build market-ready applications.",
+      "D. Securing and scaling APIs for web applications."
+    ],
+    "correct_answer_choice": "A",
+    "explanation": "<p>Business users explore how to use Microsoft Copilot to help them research, find information, and generate effective content.</p>"
+  },
+  {
+    "question": "<p>You have 100 chatbots, each with its own Language Understanding model. You frequently need to add the same phrases to each model programmatically. This scenario requires the use of APIs that support which task?</p>",
+    "answer_options": [
+      "A. Cognitive Services deployment APIs",
+      "B. Language Understanding (LUIS) authoring APIs for model updates",
+      "C. Azure Database migration service",
+      "D. Azure Databricks data governance APIs"
+    ],
+    "correct_answer_choice": "B",
+    "explanation": "<p>The need to programmatically update Language Understanding models across 100 chatbots to include new phrases implies the use of the Language Understanding (LUIS) authoring APIs (based on the context of the drag-and-drop scenario in Question #1).</p>"
+  },
+  {
+    "question": "<p>Which skill set should IT professionals advance their expertise in to manage their organization's AI workloads?</p>",
+    "answer_options": [
+      "A. Designing, securing, and managing AI workloads on Microsoft Azure",
+      "B. Creating conversational AI solutions using Power Automate",
+      "C. Implementing lakehouse solutions using Microsoft Fabric",
+      "D. Using Apache Spark for running data analytics solutions"
+    ],
+    "correct_answer_choice": "A",
+    "explanation": "<p>IT professionals advance their expertise in designing, securing, and managing AI workloads on Microsoft Azure.</p>"
+  },
+  {
+    "question": "<p>When building and scaling intelligent applications, which two Azure services can be used together to handle the deployment and data backend, respectively?</p>",
+    "answer_options": [
+      "A. Azure AI Foundry and GitHub Copilot",
+      "B. Azure Cosmos DB and Azure Kubernetes Service",
+      "C. Azure Databricks and Microsoft Sentinel",
+      "D. Microsoft Purview and Microsoft Copilot Studio"
+    ],
+    "correct_answer_choice": "B",
+    "explanation": "<p>Developers can build, deploy, and scale intelligent applications with Azure Cosmos DB and Azure Kubernetes Service.</p>"
+  },
+  {
+    "question": "<p>When a Business or Technical Leader uses Azure AI Foundry, which functions are they accelerating?</p>",
+    "answer_options": [
+      "A. Deployment of infrastructure as code and resource tagging.",
+      "B. Generative AI model selection, evaluation, and multimodal integration.",
+      "C. Continuous integration and continuous deployment (CI/CD) workflows.",
+      "D. Data pipeline automation and lakehouse implementation."
+    ],
+    "correct_answer_choice": "B",
+    "explanation": "<p>Business and technical leaders accelerate generative AI model selection, evaluation, and multimodal integration with Azure AI Foundry.</p>"
+  },
+  {
+    "question": "<p>Which technology does the Azure Databricks platform utilize for running large data engineering workloads in the cloud?</p>",
+    "answer_options": [
+      "A. Windows Server Update Services (WSUS)",
+      "B. Representational State Transfer (REST) APIs",
+      "C. Apache Spark",
+      "D. SQL Server Integration Services (SSIS)"
+    ],
+    "correct_answer_choice": "C",
+    "explanation": "<p>Users work with Apache Spark and Azure Databricks to run large data engineering workloads and comprehensive data analytics solutions in the cloud.</p>"
+  },
+  {
+    "question": "<p>The Microsoft Certified: Azure AI Engineer Associate certification requires renewal at what frequency?</p>",
+    "answer_options": [
+      "A. 6 months",
+      "B. 12 months",
+      "C. 24 months",
+      "D. The certification never expires."
+    ],
+    "correct_answer_choice": "B",
+    "explanation": "<p>The renewal frequency for the Microsoft Certified: Azure AI Engineer Associate certification is 12 months.</p>"
+  },
+  {
+    "question": "<p>Which foundational concept should administrators focus on configuring in their Microsoft 365 tenant to protect organizational data before implementing Microsoft 365 Copilot?</p>",
+    "answer_options": [
+      "A. Security and compliance features",
+      "B. Virtual machine scaling sets",
+      "C. Low-code development policies",
+      "D. Data analytics workload prioritization"
+    ],
+    "correct_answer_choice": "A",
+    "explanation": "<p>Administrators should focus on security and compliance features to configure in their Microsoft 365 tenant to help protect organizational data before they implement Microsoft 365 Copilot.</p>"
+  },
+  {
+    "question": "<p>What is the purpose of the Exam Sandbox provided for the AI-102 exam?</p>",
+    "answer_options": [
+      "A. To provide detailed answers to all exam questions.",
+      "B. To experience the look and feel of the exam and interact with different question types in the user interface.",
+      "C. To offer the full 333 practice questions available for the exam.",
+      "D. To provide an environment for coding exercises during the test."
+    ],
+    "correct_answer_choice": "B",
+    "explanation": "<p>The Exam Sandbox allows users to experience the look and feel of the exam before taking it, interacting with different question types in the user interface.</p>"
+  }
+]

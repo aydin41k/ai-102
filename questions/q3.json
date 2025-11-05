@@ -1,0 +1,1355 @@
+[
+    {
+      "question": "You are analysing invoices using the Azure Document Intelligence REST API. Which model ID should you pass in the <code>modelId</code> path segment for the invoice model?",
+      "answer_options": [
+        "A. prebuilt-invoice",
+        "B. prebuilt-form",
+        "C. prebuilt-receipt",
+        "D. prebuilt-document"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Use the prebuilt invoice model by specifying <code>prebuilt-invoice</code> in the analyze URL. See <a href=\"https://learn.microsoft.com/azure/ai-services/document-intelligence/prebuilt/invoice?view=doc-intel-4.0.0\">Invoice model</a>."
+    },
+    {
+      "question": "Which API version parameter is required on Azure Document Intelligence REST calls?",
+      "answer_options": [
+        "A. api-version",
+        "B. x-ms-version",
+        "C. version",
+        "D. model-version"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "All Document Intelligence REST calls require an <code>api-version</code> query parameter. See <a href=\"https://learn.microsoft.com/azure/ai-services/document-intelligence/how-to-guides/use-sdk-rest-api?view=doc-intel-4.0.0\">Use REST API</a>."
+    },
+    {
+      "question": "To extract general layout, which prebuilt model ID should you use with Document Intelligence v4.0?",
+      "answer_options": [
+        "A. prebuilt-layout",
+        "B. prebuilt-read",
+        "C. prebuilt-general-document",
+        "D. prebuilt-ocr"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Layout extraction uses the <code>prebuilt-layout</code> model. See <a href=\"https://learn.microsoft.com/azure/ai-services/document-intelligence/model-overview?view=doc-intel-4.0.0\">Model overview</a>."
+    },
+    {
+      "question": "When submitting a Document Intelligence analyze request, which header carries the key for key‑based authentication?",
+      "answer_options": [
+        "A. Ocp-Apim-Subscription-Key",
+        "B. Authorization: Bearer &lt;token&gt;",
+        "C. x-api-key",
+        "D. X-Subscription-Key"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Key-based auth uses <code>Ocp-Apim-Subscription-Key</code>. See <a href=\"https://learn.microsoft.com/azure/ai-services/authentication\">Authenticate requests</a>."
+    },
+    {
+      "question": "You need to process receipts. What model ID do you specify?",
+      "answer_options": [
+        "A. prebuilt-receipt",
+        "B. prebuilt-invoice",
+        "C. prebuilt-idDocument",
+        "D. prebuilt-tax"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Use <code>prebuilt-receipt</code> for receipts. See <a href=\"https://learn.microsoft.com/azure/ai-services/document-intelligence/prebuilt/receipt?view=doc-intel-4.0.0\">Receipt model</a>."
+    },
+    {
+      "question": "For Document Intelligence, which HTTP method do you use to submit an analyze job with a file URL?",
+      "answer_options": [
+        "A. POST",
+        "B. PUT",
+        "C. GET",
+        "D. PATCH"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Submit analyze jobs with <code>POST</code>. See <a href=\"https://learn.microsoft.com/azure/ai-services/document-intelligence/how-to-guides/use-sdk-rest-api?view=doc-intel-4.0.0\">Use REST API</a>."
+    },
+    {
+      "question": "Which header is used to specify the region only when required by a particular service with an AI Foundry key?",
+      "answer_options": [
+        "A. Ocp-Apim-Subscription-Region",
+        "B. x-ms-region",
+        "C. X-Geo-Region",
+        "D. azure-region"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Some services, such as Translator with AI Foundry key, may require <code>Ocp-Apim-Subscription-Region</code>. See <a href=\"https://learn.microsoft.com/azure/ai-services/authentication\">Authentication guidance</a>."
+    },
+    {
+      "question": "Which model ID would you use to analyse identity documents like passports and driver licences?",
+      "answer_options": [
+        "A. prebuilt-idDocument",
+        "B. prebuilt-identity",
+        "C. prebuilt-passport",
+        "D. prebuilt-license"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Identity documents use <code>prebuilt-idDocument</code>. See <a href=\"https://learn.microsoft.com/azure/ai-services/document-intelligence/model-overview?view=doc-intel-4.0.0\">Model overview</a>."
+    },
+    {
+      "question": "In the Document Intelligence asynchronous workflow, where do you poll for results after submitting an analyze request?",
+      "answer_options": [
+        "A. The URL returned in Operation-Location",
+        "B. The original POST endpoint",
+        "C. A webhook endpoint you provide",
+        "D. /operations/latest"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Poll the URL in the <code>Operation-Location</code> header for results. See <a href=\"https://learn.microsoft.com/rest/api/computervision/read/read?view=rest-computervision-v3.1\">Read API pattern</a> and DI docs."
+    },
+    {
+      "question": "You are migrating from older Form Recognizer versions. In v4.0, which feature consolidates tables, selection marks and text structure extraction?",
+      "answer_options": [
+        "A. Layout",
+        "B. Keys & values",
+        "C. Signature detection",
+        "D. Business card"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Use the <code>Layout</code> model in v4.0 to extract structure. See <a href=\"https://learn.microsoft.com/azure/ai-services/document-intelligence/model-overview?view=doc-intel-4.0.0\">Model overview</a>."
+    },
+    {
+      "question": "For OCR on general images with the latest capabilities, which API should you prefer?",
+      "answer_options": [
+        "A. Azure AI Vision Image Analysis 4.x",
+        "B. Computer Vision v2 OCR",
+        "C. Handwriting API v1",
+        "D. Custom Vision Prediction"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Use Image Analysis 4.x for unified analysis including OCR on general images. See <a href=\"https://learn.microsoft.com/azure/ai-services/computer-vision/whats-new\">What's new</a>."
+    },
+    {
+      "question": "With the Azure AI Vision v3.2 Read API, after you POST an analyze request, which header provides the URL to poll for results?",
+      "answer_options": [
+        "A. Operation-Location",
+        "B. Location",
+        "C. Retry-After",
+        "D. x-ms-operation-url"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Read returns an <code>Operation-Location</code> header for result polling. See <a href=\"https://learn.microsoft.com/rest/api/computervision/read/read?view=rest-computervision-v3.1\">Read API</a>."
+    },
+    {
+      "question": "Which content types are accepted by the Read analyze endpoint for documents?",
+      "answer_options": [
+        "A. image/jpeg, image/png, application/pdf, image/tiff, image/bmp",
+        "B. text/plain only",
+        "C. application/zip only",
+        "D. image/gif only"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Read supports JPEG, PNG, PDF, TIFF, and BMP. See <a href=\"https://learn.microsoft.com/azure/ai-services/computer-vision/how-to/call-read-api\">Call Read API</a>."
+    },
+    {
+      "question": "You want to capture both printed and handwritten text from scans. Which service combination is recommended as of 2025?",
+      "answer_options": [
+        "A. Document Intelligence Read or Vision Image Analysis 4.x",
+        "B. LUIS + Custom Vision",
+        "C. Translator + Speech to Text",
+        "D. Azure Search only"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Use Document Intelligence for documents and Vision Image Analysis 4.x for general images. See <a href=\"https://learn.microsoft.com/azure/ai-services/computer-vision/overview-ocr\">OCR overview</a>."
+    },
+    {
+      "question": "When calling Azure AI Translator with key-based auth, which HTTP header must you include?",
+      "answer_options": [
+        "A. Ocp-Apim-Subscription-Key",
+        "B. X-Translator-Key",
+        "C. x-api-key",
+        "D. Authorization: Bearer"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Translator supports key-based auth with <code>Ocp-Apim-Subscription-Key</code>. See <a href=\"https://learn.microsoft.com/azure/ai-services/translator/text-translation/reference/authentication\">Translator authentication</a>."
+    },
+    {
+      "question": "With certain AI Foundry keys, Translator also requires which header to indicate the resource region?",
+      "answer_options": [
+        "A. Ocp-Apim-Subscription-Region",
+        "B. x-ms-geo",
+        "C. Region",
+        "D. x-az-location"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Translator may require <code>Ocp-Apim-Subscription-Region</code> with AI Foundry keys. See <a href=\"https://learn.microsoft.com/azure/ai-services/authentication\">Authentication</a>."
+    },
+    {
+      "question": "Which query parameter is mandatory on Translator REST requests to specify the API version?",
+      "answer_options": [
+        "A. api-version",
+        "B. translator-version",
+        "C. ms-version",
+        "D. v"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Translator uses an <code>api-version</code> query parameter. See <a href=\"https://learn.microsoft.com/azure/ai-services/translator/text-translation/quickstart/rest-api\">REST quickstart</a>."
+    },
+    {
+      "question": "As of late 2025, which Azure OpenAI API consolidates chat completions and assistants style capabilities?",
+      "answer_options": [
+        "A. Responses API (v1)",
+        "B. Legacy Completions API only",
+        "C. Images API only",
+        "D. Embeddings API only"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "The unified <em>Responses API</em> (v1) consolidates capabilities. See <a href=\"https://learn.microsoft.com/azure/ai-foundry/openai/how-to/responses\">Responses API</a>."
+    },
+    {
+      "question": "For Azure OpenAI REST calls, which parameter is still required on most endpoints to select the version?",
+      "answer_options": [
+        "A. api-version",
+        "B. x-ms-version",
+        "C. version",
+        "D. model-version"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Azure OpenAI REST often requires <code>api-version</code>, or v1 when opted in per latest guidance. See <a href=\"https://learn.microsoft.com/azure/ai-foundry/openai/api-version-lifecycle\">API version lifecycle</a>."
+    },
+    {
+      "question": "When using Azure OpenAI under Azure AI Foundry, where do you create deployments of models like GPT-4.x?",
+      "answer_options": [
+        "A. In the Azure AI Foundry or via az cognitiveservices account deployment",
+        "B. In the Azure VM blade",
+        "C. In Azure Cache for Redis",
+        "D. In Azure SQL only"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Deployments are created in Azure AI Foundry or via CLI deployment commands. See <a href=\"https://learn.microsoft.com/azure/ai-foundry/openai/reference\">REST reference</a>."
+    },
+    {
+      "question": "Many Azure AI services containers require three environment variables to start. Which are they?",
+      "answer_options": [
+        "A. Eula, Billing, ApiKey",
+        "B. License, TenantId, Secret",
+        "C. KeyVaultUri, ClientId, ClientSecret",
+        "D. Username, Password, Scope"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Containers generally require <code>Eula=accept</code>, <code>Billing=&lt;endpoint&gt;</code>, and <code>ApiKey</code>. See <a href=\"https://learn.microsoft.com/azure/ai-services/language-service/concepts/configure-containers\">Configure containers</a> and <a href=\"https://learn.microsoft.com/azure/ai-services/cognitive-services-container-support\">Container support</a>."
+    },
+    {
+      "question": "For the Read OCR container, which image is an example GA tag shown in docs?",
+      "answer_options": [
+        "A. mcr.microsoft.com/azure-cognitive-services/vision/read:3.2-model-2022-04-30",
+        "B. mcr.microsoft.com/azure-cognitive-services/vision/ocr:1.0",
+        "C. mcr.microsoft.com/cognitive/read-ocr:latest",
+        "D. mcr.microsoft.com/vision/read:latest"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Docs show tags like <code>vision/read:3.2-model-2022-04-30</code>. See <a href=\"https://learn.microsoft.com/azure/ai-services/computer-vision/computer-vision-how-to-install-containers\">Install Vision containers</a>."
+    },
+    {
+      "question": "In disconnected scenarios allowed by some Language containers, which requirement still applies for billing data when connected?",
+      "answer_options": [
+        "A. Allow outbound 443 to *.cognitive.microsoft.com or *.cognitiveservices.azure.com",
+        "B. Open inbound 25 SMTP",
+        "C. Allow outbound 21 FTP",
+        "D. No network access is ever required"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Billing requires outbound 443 to Azure Cognitive domains. See <a href=\"https://learn.microsoft.com/azure/ai-services/cognitive-services-container-support\">Container support</a>."
+    },
+    {
+      "question": "You need to create an Azure AI services multi-service resource in a non-default subscription via CLI. Which flag sets the subscription context inline?",
+      "answer_options": [
+        "A. --subscription",
+        "B. --tenant",
+        "C. --sub-id",
+        "D. --account"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Use <code>--subscription &lt;SUBSCRIPTION_ID_OR_NAME&gt;</code> on the command, or <code>az account set</code>. See <a href=\"https://learn.microsoft.com/cli/azure/account?view=azure-cli-latest\">az account</a> and <a href=\"https://learn.microsoft.com/cli/azure/cognitiveservices/account?view=azure-cli-latest\">az cognitiveservices account</a>."
+    },
+    {
+      "question": "Which CLI command lists the keys for a Cognitive Services resource?",
+      "answer_options": [
+        "A. az cognitiveservices account keys list",
+        "B. az cognitiveservices keys show",
+        "C. az account keys list",
+        "D. az keyvault secret show"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Use <code>az cognitiveservices account keys list</code>. See <a href=\"https://learn.microsoft.com/cli/azure/cognitiveservices/account/keys?view=azure-cli-latest\">CLI keys</a>."
+    },
+    {
+      "question": "You want to see all available SKUs for an Azure AI services account kind via CLI. Which command should you use?",
+      "answer_options": [
+        "A. az cognitiveservices account list-skus",
+        "B. az cognitiveservices account skus",
+        "C. az cognitiveservices list-skus",
+        "D. az account list-skus"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Read more: <a href=\"https://learn.microsoft.com/en-us/cli/azure/cognitiveservices/account?view=azure-cli-latest\">Azure CLI - Cognitive Services</a>."
+    },
+    {
+      "question": "You want to see all available SKUs for an Azure AI services account kind via CLI. Which command should you use?",
+      "answer_options": [
+        "A. az cognitiveservices account list-skus",
+        "B. az cognitiveservices account skus",
+        "C. az cognitiveservices list-skus",
+        "D. az account list-skus"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Read more: <a href=\"https://learn.microsoft.com/en-us/cli/azure/cognitiveservices/account?view=azure-cli-latest\">Azure CLI - Cognitive Services</a>."
+    },
+    {
+      "question": "You want to see all available SKUs for an Azure AI services account kind via CLI. Which command should you use?",
+      "answer_options": [
+        "A. az cognitiveservices account list-skus",
+        "B. az cognitiveservices account skus",
+        "C. az cognitiveservices list-skus",
+        "D. az account list-skus"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Read more: <a href=\"https://learn.microsoft.com/en-us/cli/azure/cognitiveservices/account?view=azure-cli-latest\">Azure CLI - Cognitive Services</a>."
+    },
+    {
+      "question": "You want to see all available SKUs for an Azure AI services account kind via CLI. Which command should you use?",
+      "answer_options": [
+        "A. az cognitiveservices account list-skus",
+        "B. az cognitiveservices account skus",
+        "C. az cognitiveservices list-skus",
+        "D. az account list-skus"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Read more: <a href=\"https://learn.microsoft.com/en-us/cli/azure/cognitiveservices/account?view=azure-cli-latest\">Azure CLI - Cognitive Services</a>."
+    },
+    {
+      "question": "You want to see all available SKUs for an Azure AI services account kind via CLI. Which command should you use?",
+      "answer_options": [
+        "A. az cognitiveservices account list-skus",
+        "B. az cognitiveservices account skus",
+        "C. az cognitiveservices list-skus",
+        "D. az account list-skus"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Read more: <a href=\"https://learn.microsoft.com/en-us/cli/azure/cognitiveservices/account?view=azure-cli-latest\">Azure CLI - Cognitive Services</a>."
+    },
+    {
+      "question": "You want to see all available SKUs for an Azure AI services account kind via CLI. Which command should you use?",
+      "answer_options": [
+        "A. az cognitiveservices account list-skus",
+        "B. az cognitiveservices account skus",
+        "C. az cognitiveservices list-skus",
+        "D. az account list-skus"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Read more: <a href=\"https://learn.microsoft.com/en-us/cli/azure/cognitiveservices/account?view=azure-cli-latest\">Azure CLI - Cognitive Services</a>."
+    },
+    {
+      "question": "You want to see all available SKUs for an Azure AI services account kind via CLI. Which command should you use?",
+      "answer_options": [
+        "A. az cognitiveservices account list-skus",
+        "B. az cognitiveservices account skus",
+        "C. az cognitiveservices list-skus",
+        "D. az account list-skus"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Read more: <a href=\"https://learn.microsoft.com/en-us/cli/azure/cognitiveservices/account?view=azure-cli-latest\">Azure CLI - Cognitive Services</a>."
+    },
+    {
+      "question": "You want to see all available SKUs for an Azure AI services account kind via CLI. Which command should you use?",
+      "answer_options": [
+        "A. az cognitiveservices account list-skus",
+        "B. az cognitiveservices account skus",
+        "C. az cognitiveservices list-skus",
+        "D. az account list-skus"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Read more: <a href=\"https://learn.microsoft.com/en-us/cli/azure/cognitiveservices/account?view=azure-cli-latest\">Azure CLI - Cognitive Services</a>."
+    },
+    {
+      "question": "You want to see all available SKUs for an Azure AI services account kind via CLI. Which command should you use?",
+      "answer_options": [
+        "A. az cognitiveservices account list-skus",
+        "B. az cognitiveservices account skus",
+        "C. az cognitiveservices list-skus",
+        "D. az account list-skus"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Read more: <a href=\"https://learn.microsoft.com/en-us/cli/azure/cognitiveservices/account?view=azure-cli-latest\">Azure CLI - Cognitive Services</a>."
+    },
+    {
+      "question": "You want to see all available SKUs for an Azure AI services account kind via CLI. Which command should you use?",
+      "answer_options": [
+        "A. az cognitiveservices account list-skus",
+        "B. az cognitiveservices account skus",
+        "C. az cognitiveservices list-skus",
+        "D. az account list-skus"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Read more: <a href=\"https://learn.microsoft.com/en-us/cli/azure/cognitiveservices/account?view=azure-cli-latest\">Azure CLI - Cognitive Services</a>."
+    },
+    {
+      "question": "You need to create a deployment for an Azure OpenAI model in your Cognitive Services account. Which command is correct?",
+      "answer_options": [
+        "A. az cognitiveservices account deployment create",
+        "B. az openai deployment create",
+        "C. az cognitiveservices create-deployment",
+        "D. az ai-foundry deployment create"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Read more: <a href=\"https://learn.microsoft.com/en-us/cli/azure/cognitiveservices/account/deployment?view=azure-cli-latest\">Azure CLI - Cognitive Services</a>."
+    },
+    {
+      "question": "You need to create a deployment for an Azure OpenAI model in your Cognitive Services account. Which command is correct?",
+      "answer_options": [
+        "A. az cognitiveservices account deployment create",
+        "B. az openai deployment create",
+        "C. az cognitiveservices create-deployment",
+        "D. az ai-foundry deployment create"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Read more: <a href=\"https://learn.microsoft.com/en-us/cli/azure/cognitiveservices/account/deployment?view=azure-cli-latest\">Azure CLI - Cognitive Services</a>."
+    },
+    {
+      "question": "You need to create a deployment for an Azure OpenAI model in your Cognitive Services account. Which command is correct?",
+      "answer_options": [
+        "A. az cognitiveservices account deployment create",
+        "B. az openai deployment create",
+        "C. az cognitiveservices create-deployment",
+        "D. az ai-foundry deployment create"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Read more: <a href=\"https://learn.microsoft.com/en-us/cli/azure/cognitiveservices/account/deployment?view=azure-cli-latest\">Azure CLI - Cognitive Services</a>."
+    },
+    {
+      "question": "You need to create a deployment for an Azure OpenAI model in your Cognitive Services account. Which command is correct?",
+      "answer_options": [
+        "A. az cognitiveservices account deployment create",
+        "B. az openai deployment create",
+        "C. az cognitiveservices create-deployment",
+        "D. az ai-foundry deployment create"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Read more: <a href=\"https://learn.microsoft.com/en-us/cli/azure/cognitiveservices/account/deployment?view=azure-cli-latest\">Azure CLI - Cognitive Services</a>."
+    },
+    {
+      "question": "You need to create a deployment for an Azure OpenAI model in your Cognitive Services account. Which command is correct?",
+      "answer_options": [
+        "A. az cognitiveservices account deployment create",
+        "B. az openai deployment create",
+        "C. az cognitiveservices create-deployment",
+        "D. az ai-foundry deployment create"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Read more: <a href=\"https://learn.microsoft.com/en-us/cli/azure/cognitiveservices/account/deployment?view=azure-cli-latest\">Azure CLI - Cognitive Services</a>."
+    },
+    {
+      "question": "You need to create a deployment for an Azure OpenAI model in your Cognitive Services account. Which command is correct?",
+      "answer_options": [
+        "A. az cognitiveservices account deployment create",
+        "B. az openai deployment create",
+        "C. az cognitiveservices create-deployment",
+        "D. az ai-foundry deployment create"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Read more: <a href=\"https://learn.microsoft.com/en-us/cli/azure/cognitiveservices/account/deployment?view=azure-cli-latest\">Azure CLI - Cognitive Services</a>."
+    },
+    {
+      "question": "You need to create a deployment for an Azure OpenAI model in your Cognitive Services account. Which command is correct?",
+      "answer_options": [
+        "A. az cognitiveservices account deployment create",
+        "B. az openai deployment create",
+        "C. az cognitiveservices create-deployment",
+        "D. az ai-foundry deployment create"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Read more: <a href=\"https://learn.microsoft.com/en-us/cli/azure/cognitiveservices/account/deployment?view=azure-cli-latest\">Azure CLI - Cognitive Services</a>."
+    },
+    {
+      "question": "You need to create a deployment for an Azure OpenAI model in your Cognitive Services account. Which command is correct?",
+      "answer_options": [
+        "A. az cognitiveservices account deployment create",
+        "B. az openai deployment create",
+        "C. az cognitiveservices create-deployment",
+        "D. az ai-foundry deployment create"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Read more: <a href=\"https://learn.microsoft.com/en-us/cli/azure/cognitiveservices/account/deployment?view=azure-cli-latest\">Azure CLI - Cognitive Services</a>."
+    },
+    {
+      "question": "You need to create a deployment for an Azure OpenAI model in your Cognitive Services account. Which command is correct?",
+      "answer_options": [
+        "A. az cognitiveservices account deployment create",
+        "B. az openai deployment create",
+        "C. az cognitiveservices create-deployment",
+        "D. az ai-foundry deployment create"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Read more: <a href=\"https://learn.microsoft.com/en-us/cli/azure/cognitiveservices/account/deployment?view=azure-cli-latest\">Azure CLI - Cognitive Services</a>."
+    },
+    {
+      "question": "You need to create a deployment for an Azure OpenAI model in your Cognitive Services account. Which command is correct?",
+      "answer_options": [
+        "A. az cognitiveservices account deployment create",
+        "B. az openai deployment create",
+        "C. az cognitiveservices create-deployment",
+        "D. az ai-foundry deployment create"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Read more: <a href=\"https://learn.microsoft.com/en-us/cli/azure/cognitiveservices/account/deployment?view=azure-cli-latest\">Azure CLI - Cognitive Services</a>."
+    },
+    {
+      "question": "To change the active subscription for subsequent CLI commands, which command should you run?",
+      "answer_options": [
+        "A. az account set --subscription <SUB_ID_OR_NAME>",
+        "B. az subscription set <SUB_ID>",
+        "C. az login --subscription <SUB_ID>",
+        "D. az set-subscription <SUB_ID>"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Read more: <a href=\"https://learn.microsoft.com/en-us/cli/azure/account?view=azure-cli-latest#az-account-set\">Azure CLI - Cognitive Services</a>."
+    },
+    {
+      "question": "To change the active subscription for subsequent CLI commands, which command should you run?",
+      "answer_options": [
+        "A. az account set --subscription <SUB_ID_OR_NAME>",
+        "B. az subscription set <SUB_ID>",
+        "C. az login --subscription <SUB_ID>",
+        "D. az set-subscription <SUB_ID>"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Read more: <a href=\"https://learn.microsoft.com/en-us/cli/azure/account?view=azure-cli-latest#az-account-set\">Azure CLI - Cognitive Services</a>."
+    },
+    {
+      "question": "To change the active subscription for subsequent CLI commands, which command should you run?",
+      "answer_options": [
+        "A. az account set --subscription <SUB_ID_OR_NAME>",
+        "B. az subscription set <SUB_ID>",
+        "C. az login --subscription <SUB_ID>",
+        "D. az set-subscription <SUB_ID>"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Read more: <a href=\"https://learn.microsoft.com/en-us/cli/azure/account?view=azure-cli-latest#az-account-set\">Azure CLI - Cognitive Services</a>."
+    },
+    {
+      "question": "To change the active subscription for subsequent CLI commands, which command should you run?",
+      "answer_options": [
+        "A. az account set --subscription <SUB_ID_OR_NAME>",
+        "B. az subscription set <SUB_ID>",
+        "C. az login --subscription <SUB_ID>",
+        "D. az set-subscription <SUB_ID>"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Read more: <a href=\"https://learn.microsoft.com/en-us/cli/azure/account?view=azure-cli-latest#az-account-set\">Azure CLI - Cognitive Services</a>."
+    },
+    {
+      "question": "To change the active subscription for subsequent CLI commands, which command should you run?",
+      "answer_options": [
+        "A. az account set --subscription <SUB_ID_OR_NAME>",
+        "B. az subscription set <SUB_ID>",
+        "C. az login --subscription <SUB_ID>",
+        "D. az set-subscription <SUB_ID>"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Read more: <a href=\"https://learn.microsoft.com/en-us/cli/azure/account?view=azure-cli-latest#az-account-set\">Azure CLI - Cognitive Services</a>."
+    },
+    {
+      "question": "To change the active subscription for subsequent CLI commands, which command should you run?",
+      "answer_options": [
+        "A. az account set --subscription <SUB_ID_OR_NAME>",
+        "B. az subscription set <SUB_ID>",
+        "C. az login --subscription <SUB_ID>",
+        "D. az set-subscription <SUB_ID>"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Read more: <a href=\"https://learn.microsoft.com/en-us/cli/azure/account?view=azure-cli-latest#az-account-set\">Azure CLI - Cognitive Services</a>."
+    },
+    {
+      "question": "To change the active subscription for subsequent CLI commands, which command should you run?",
+      "answer_options": [
+        "A. az account set --subscription <SUB_ID_OR_NAME>",
+        "B. az subscription set <SUB_ID>",
+        "C. az login --subscription <SUB_ID>",
+        "D. az set-subscription <SUB_ID>"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Read more: <a href=\"https://learn.microsoft.com/en-us/cli/azure/account?view=azure-cli-latest#az-account-set\">Azure CLI - Cognitive Services</a>."
+    },
+    {
+      "question": "To change the active subscription for subsequent CLI commands, which command should you run?",
+      "answer_options": [
+        "A. az account set --subscription <SUB_ID_OR_NAME>",
+        "B. az subscription set <SUB_ID>",
+        "C. az login --subscription <SUB_ID>",
+        "D. az set-subscription <SUB_ID>"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Read more: <a href=\"https://learn.microsoft.com/en-us/cli/azure/account?view=azure-cli-latest#az-account-set\">Azure CLI - Cognitive Services</a>."
+    },
+    {
+      "question": "To change the active subscription for subsequent CLI commands, which command should you run?",
+      "answer_options": [
+        "A. az account set --subscription <SUB_ID_OR_NAME>",
+        "B. az subscription set <SUB_ID>",
+        "C. az login --subscription <SUB_ID>",
+        "D. az set-subscription <SUB_ID>"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Read more: <a href=\"https://learn.microsoft.com/en-us/cli/azure/account?view=azure-cli-latest#az-account-set\">Azure CLI - Cognitive Services</a>."
+    },
+    {
+      "question": "To change the active subscription for subsequent CLI commands, which command should you run?",
+      "answer_options": [
+        "A. az account set --subscription <SUB_ID_OR_NAME>",
+        "B. az subscription set <SUB_ID>",
+        "C. az login --subscription <SUB_ID>",
+        "D. az set-subscription <SUB_ID>"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Read more: <a href=\"https://learn.microsoft.com/en-us/cli/azure/account?view=azure-cli-latest#az-account-set\">Azure CLI - Cognitive Services</a>."
+    },
+    {
+      "question": "When running Azure AI services containers, what value must <code>Eula</code> be set to?",
+      "answer_options": [
+        "A. accept",
+        "B. true",
+        "C. yes",
+        "D. on"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Set <code>Eula=accept</code>. See <a href=\"https://learn.microsoft.com/azure/ai-services/language-service/concepts/configure-containers\">Configure containers</a>."
+    },
+    {
+      "question": "When running Azure AI services containers, what value must <code>Eula</code> be set to?",
+      "answer_options": [
+        "A. accept",
+        "B. true",
+        "C. yes",
+        "D. on"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Set <code>Eula=accept</code>. See <a href=\"https://learn.microsoft.com/azure/ai-services/language-service/concepts/configure-containers\">Configure containers</a>."
+    },
+    {
+      "question": "When running Azure AI services containers, what value must <code>Eula</code> be set to?",
+      "answer_options": [
+        "A. accept",
+        "B. true",
+        "C. yes",
+        "D. on"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Set <code>Eula=accept</code>. See <a href=\"https://learn.microsoft.com/azure/ai-services/language-service/concepts/configure-containers\">Configure containers</a>."
+    },
+    {
+      "question": "When running Azure AI services containers, what value must <code>Eula</code> be set to?",
+      "answer_options": [
+        "A. accept",
+        "B. true",
+        "C. yes",
+        "D. on"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Set <code>Eula=accept</code>. See <a href=\"https://learn.microsoft.com/azure/ai-services/language-service/concepts/configure-containers\">Configure containers</a>."
+    },
+    {
+      "question": "When running Azure AI services containers, what value must <code>Eula</code> be set to?",
+      "answer_options": [
+        "A. accept",
+        "B. true",
+        "C. yes",
+        "D. on"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Set <code>Eula=accept</code>. See <a href=\"https://learn.microsoft.com/azure/ai-services/language-service/concepts/configure-containers\">Configure containers</a>."
+    },
+    {
+      "question": "When running Azure AI services containers, what value must <code>Eula</code> be set to?",
+      "answer_options": [
+        "A. accept",
+        "B. true",
+        "C. yes",
+        "D. on"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Set <code>Eula=accept</code>. See <a href=\"https://learn.microsoft.com/azure/ai-services/language-service/concepts/configure-containers\">Configure containers</a>."
+    },
+    {
+      "question": "When running Azure AI services containers, what value must <code>Eula</code> be set to?",
+      "answer_options": [
+        "A. accept",
+        "B. true",
+        "C. yes",
+        "D. on"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Set <code>Eula=accept</code>. See <a href=\"https://learn.microsoft.com/azure/ai-services/language-service/concepts/configure-containers\">Configure containers</a>."
+    },
+    {
+      "question": "When running Azure AI services containers, what value must <code>Eula</code> be set to?",
+      "answer_options": [
+        "A. accept",
+        "B. true",
+        "C. yes",
+        "D. on"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Set <code>Eula=accept</code>. See <a href=\"https://learn.microsoft.com/azure/ai-services/language-service/concepts/configure-containers\">Configure containers</a>."
+    },
+    {
+      "question": "When running Azure AI services containers, what value must <code>Eula</code> be set to?",
+      "answer_options": [
+        "A. accept",
+        "B. true",
+        "C. yes",
+        "D. on"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Set <code>Eula=accept</code>. See <a href=\"https://learn.microsoft.com/azure/ai-services/language-service/concepts/configure-containers\">Configure containers</a>."
+    },
+    {
+      "question": "When running Azure AI services containers, what value must <code>Eula</code> be set to?",
+      "answer_options": [
+        "A. accept",
+        "B. true",
+        "C. yes",
+        "D. on"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Set <code>Eula=accept</code>. See <a href=\"https://learn.microsoft.com/azure/ai-services/language-service/concepts/configure-containers\">Configure containers</a>."
+    },
+    {
+      "question": "Which two environment variables point the container to your Azure billing information?",
+      "answer_options": [
+        "A. Billing and ApiKey",
+        "B. KeyVaultUri and ClientId",
+        "C. TENANT_ID and CLIENT_SECRET",
+        "D. SubscriptionId and ResourceGroup"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Provide <code>Billing</code> (endpoint URL) and <code>ApiKey</code>. See <a href=\"https://learn.microsoft.com/azure/ai-services/translator/containers/install-run\">Translator container</a>."
+    },
+    {
+      "question": "Which two environment variables point the container to your Azure billing information?",
+      "answer_options": [
+        "A. Billing and ApiKey",
+        "B. KeyVaultUri and ClientId",
+        "C. TENANT_ID and CLIENT_SECRET",
+        "D. SubscriptionId and ResourceGroup"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Provide <code>Billing</code> (endpoint URL) and <code>ApiKey</code>. See <a href=\"https://learn.microsoft.com/azure/ai-services/translator/containers/install-run\">Translator container</a>."
+    },
+    {
+      "question": "Which two environment variables point the container to your Azure billing information?",
+      "answer_options": [
+        "A. Billing and ApiKey",
+        "B. KeyVaultUri and ClientId",
+        "C. TENANT_ID and CLIENT_SECRET",
+        "D. SubscriptionId and ResourceGroup"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Provide <code>Billing</code> (endpoint URL) and <code>ApiKey</code>. See <a href=\"https://learn.microsoft.com/azure/ai-services/translator/containers/install-run\">Translator container</a>."
+    },
+    {
+      "question": "Which two environment variables point the container to your Azure billing information?",
+      "answer_options": [
+        "A. Billing and ApiKey",
+        "B. KeyVaultUri and ClientId",
+        "C. TENANT_ID and CLIENT_SECRET",
+        "D. SubscriptionId and ResourceGroup"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Provide <code>Billing</code> (endpoint URL) and <code>ApiKey</code>. See <a href=\"https://learn.microsoft.com/azure/ai-services/translator/containers/install-run\">Translator container</a>."
+    },
+    {
+      "question": "Which two environment variables point the container to your Azure billing information?",
+      "answer_options": [
+        "A. Billing and ApiKey",
+        "B. KeyVaultUri and ClientId",
+        "C. TENANT_ID and CLIENT_SECRET",
+        "D. SubscriptionId and ResourceGroup"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Provide <code>Billing</code> (endpoint URL) and <code>ApiKey</code>. See <a href=\"https://learn.microsoft.com/azure/ai-services/translator/containers/install-run\">Translator container</a>."
+    },
+    {
+      "question": "Which two environment variables point the container to your Azure billing information?",
+      "answer_options": [
+        "A. Billing and ApiKey",
+        "B. KeyVaultUri and ClientId",
+        "C. TENANT_ID and CLIENT_SECRET",
+        "D. SubscriptionId and ResourceGroup"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Provide <code>Billing</code> (endpoint URL) and <code>ApiKey</code>. See <a href=\"https://learn.microsoft.com/azure/ai-services/translator/containers/install-run\">Translator container</a>."
+    },
+    {
+      "question": "Which two environment variables point the container to your Azure billing information?",
+      "answer_options": [
+        "A. Billing and ApiKey",
+        "B. KeyVaultUri and ClientId",
+        "C. TENANT_ID and CLIENT_SECRET",
+        "D. SubscriptionId and ResourceGroup"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Provide <code>Billing</code> (endpoint URL) and <code>ApiKey</code>. See <a href=\"https://learn.microsoft.com/azure/ai-services/translator/containers/install-run\">Translator container</a>."
+    },
+    {
+      "question": "Which two environment variables point the container to your Azure billing information?",
+      "answer_options": [
+        "A. Billing and ApiKey",
+        "B. KeyVaultUri and ClientId",
+        "C. TENANT_ID and CLIENT_SECRET",
+        "D. SubscriptionId and ResourceGroup"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Provide <code>Billing</code> (endpoint URL) and <code>ApiKey</code>. See <a href=\"https://learn.microsoft.com/azure/ai-services/translator/containers/install-run\">Translator container</a>."
+    },
+    {
+      "question": "Which two environment variables point the container to your Azure billing information?",
+      "answer_options": [
+        "A. Billing and ApiKey",
+        "B. KeyVaultUri and ClientId",
+        "C. TENANT_ID and CLIENT_SECRET",
+        "D. SubscriptionId and ResourceGroup"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Provide <code>Billing</code> (endpoint URL) and <code>ApiKey</code>. See <a href=\"https://learn.microsoft.com/azure/ai-services/translator/containers/install-run\">Translator container</a>."
+    },
+    {
+      "question": "Which two environment variables point the container to your Azure billing information?",
+      "answer_options": [
+        "A. Billing and ApiKey",
+        "B. KeyVaultUri and ClientId",
+        "C. TENANT_ID and CLIENT_SECRET",
+        "D. SubscriptionId and ResourceGroup"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Provide <code>Billing</code> (endpoint URL) and <code>ApiKey</code>. See <a href=\"https://learn.microsoft.com/azure/ai-services/translator/containers/install-run\">Translator container</a>."
+    },
+    {
+      "question": "What TCP port is commonly exposed by example commands for Azure AI containers?",
+      "answer_options": [
+        "A. 5000",
+        "B. 80",
+        "C. 8080",
+        "D. 22"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Docs often expose container API on <code>5000</code>. See <a href=\"https://learn.microsoft.com/azure/ai-services/computer-vision/computer-vision-how-to-install-containers\">Vision Read container</a>."
+    },
+    {
+      "question": "What TCP port is commonly exposed by example commands for Azure AI containers?",
+      "answer_options": [
+        "A. 5000",
+        "B. 80",
+        "C. 8080",
+        "D. 22"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Docs often expose container API on <code>5000</code>. See <a href=\"https://learn.microsoft.com/azure/ai-services/computer-vision/computer-vision-how-to-install-containers\">Vision Read container</a>."
+    },
+    {
+      "question": "What TCP port is commonly exposed by example commands for Azure AI containers?",
+      "answer_options": [
+        "A. 5000",
+        "B. 80",
+        "C. 8080",
+        "D. 22"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Docs often expose container API on <code>5000</code>. See <a href=\"https://learn.microsoft.com/azure/ai-services/computer-vision/computer-vision-how-to-install-containers\">Vision Read container</a>."
+    },
+    {
+      "question": "What TCP port is commonly exposed by example commands for Azure AI containers?",
+      "answer_options": [
+        "A. 5000",
+        "B. 80",
+        "C. 8080",
+        "D. 22"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Docs often expose container API on <code>5000</code>. See <a href=\"https://learn.microsoft.com/azure/ai-services/computer-vision/computer-vision-how-to-install-containers\">Vision Read container</a>."
+    },
+    {
+      "question": "What TCP port is commonly exposed by example commands for Azure AI containers?",
+      "answer_options": [
+        "A. 5000",
+        "B. 80",
+        "C. 8080",
+        "D. 22"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Docs often expose container API on <code>5000</code>. See <a href=\"https://learn.microsoft.com/azure/ai-services/computer-vision/computer-vision-how-to-install-containers\">Vision Read container</a>."
+    },
+    {
+      "question": "For Azure AI Translator REST, which base host is correct for global single-service resources?",
+      "answer_options": [
+        "A. https://api.cognitive.microsofttranslator.com",
+        "B. https://translator.azure.com",
+        "C. https://translator.api.azure.com",
+        "D. https://global.microsofttranslator.com"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Translator uses <code>api.cognitive.microsofttranslator.com</code>. See <a href=\"https://learn.microsoft.com/azure/ai-services/translator/text-translation/quickstart/rest-api\">REST quickstart</a>."
+    },
+    {
+      "question": "For Azure AI Translator REST, which base host is correct for global single-service resources?",
+      "answer_options": [
+        "A. https://api.cognitive.microsofttranslator.com",
+        "B. https://translator.azure.com",
+        "C. https://translator.api.azure.com",
+        "D. https://global.microsofttranslator.com"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Translator uses <code>api.cognitive.microsofttranslator.com</code>. See <a href=\"https://learn.microsoft.com/azure/ai-services/translator/text-translation/quickstart/rest-api\">REST quickstart</a>."
+    },
+    {
+      "question": "For Azure AI Translator REST, which base host is correct for global single-service resources?",
+      "answer_options": [
+        "A. https://api.cognitive.microsofttranslator.com",
+        "B. https://translator.azure.com",
+        "C. https://translator.api.azure.com",
+        "D. https://global.microsofttranslator.com"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Translator uses <code>api.cognitive.microsofttranslator.com</code>. See <a href=\"https://learn.microsoft.com/azure/ai-services/translator/text-translation/quickstart/rest-api\">REST quickstart</a>."
+    },
+    {
+      "question": "For Azure AI Translator REST, which base host is correct for global single-service resources?",
+      "answer_options": [
+        "A. https://api.cognitive.microsofttranslator.com",
+        "B. https://translator.azure.com",
+        "C. https://translator.api.azure.com",
+        "D. https://global.microsofttranslator.com"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Translator uses <code>api.cognitive.microsofttranslator.com</code>. See <a href=\"https://learn.microsoft.com/azure/ai-services/translator/text-translation/quickstart/rest-api\">REST quickstart</a>."
+    },
+    {
+      "question": "For Azure AI Translator REST, which base host is correct for global single-service resources?",
+      "answer_options": [
+        "A. https://api.cognitive.microsofttranslator.com",
+        "B. https://translator.azure.com",
+        "C. https://translator.api.azure.com",
+        "D. https://global.microsofttranslator.com"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Translator uses <code>api.cognitive.microsofttranslator.com</code>. See <a href=\"https://learn.microsoft.com/azure/ai-services/translator/text-translation/quickstart/rest-api\">REST quickstart</a>."
+    },
+    {
+      "question": "For Azure AI Translator REST, which base host is correct for global single-service resources?",
+      "answer_options": [
+        "A. https://api.cognitive.microsofttranslator.com",
+        "B. https://translator.azure.com",
+        "C. https://translator.api.azure.com",
+        "D. https://global.microsofttranslator.com"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Translator uses <code>api.cognitive.microsofttranslator.com</code>. See <a href=\"https://learn.microsoft.com/azure/ai-services/translator/text-translation/quickstart/rest-api\">REST quickstart</a>."
+    },
+    {
+      "question": "For Azure AI Translator REST, which base host is correct for global single-service resources?",
+      "answer_options": [
+        "A. https://api.cognitive.microsofttranslator.com",
+        "B. https://translator.azure.com",
+        "C. https://translator.api.azure.com",
+        "D. https://global.microsofttranslator.com"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Translator uses <code>api.cognitive.microsofttranslator.com</code>. See <a href=\"https://learn.microsoft.com/azure/ai-services/translator/text-translation/quickstart/rest-api\">REST quickstart</a>."
+    },
+    {
+      "question": "For Azure AI Translator REST, which base host is correct for global single-service resources?",
+      "answer_options": [
+        "A. https://api.cognitive.microsofttranslator.com",
+        "B. https://translator.azure.com",
+        "C. https://translator.api.azure.com",
+        "D. https://global.microsofttranslator.com"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Translator uses <code>api.cognitive.microsofttranslator.com</code>. See <a href=\"https://learn.microsoft.com/azure/ai-services/translator/text-translation/quickstart/rest-api\">REST quickstart</a>."
+    },
+    {
+      "question": "For Azure AI Translator REST, which base host is correct for global single-service resources?",
+      "answer_options": [
+        "A. https://api.cognitive.microsofttranslator.com",
+        "B. https://translator.azure.com",
+        "C. https://translator.api.azure.com",
+        "D. https://global.microsofttranslator.com"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Translator uses <code>api.cognitive.microsofttranslator.com</code>. See <a href=\"https://learn.microsoft.com/azure/ai-services/translator/text-translation/quickstart/rest-api\">REST quickstart</a>."
+    },
+    {
+      "question": "Which API introduces stateful interactions and unifies previous chat and assistants features in Azure OpenAI?",
+      "answer_options": [
+        "A. Responses API",
+        "B. Legacy Chat Completions",
+        "C. Answers API",
+        "D. Conversations API"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "The unified, stateful <em>Responses API</em> consolidates capabilities. See <a href=\"https://learn.microsoft.com/azure/ai-foundry/openai/how-to/responses\">Responses</a>."
+    },
+    {
+      "question": "Which API introduces stateful interactions and unifies previous chat and assistants features in Azure OpenAI?",
+      "answer_options": [
+        "A. Responses API",
+        "B. Legacy Chat Completions",
+        "C. Answers API",
+        "D. Conversations API"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "The unified, stateful <em>Responses API</em> consolidates capabilities. See <a href=\"https://learn.microsoft.com/azure/ai-foundry/openai/how-to/responses\">Responses</a>."
+    },
+    {
+      "question": "Which API introduces stateful interactions and unifies previous chat and assistants features in Azure OpenAI?",
+      "answer_options": [
+        "A. Responses API",
+        "B. Legacy Chat Completions",
+        "C. Answers API",
+        "D. Conversations API"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "The unified, stateful <em>Responses API</em> consolidates capabilities. See <a href=\"https://learn.microsoft.com/azure/ai-foundry/openai/how-to/responses\">Responses</a>."
+    },
+    {
+      "question": "Which API introduces stateful interactions and unifies previous chat and assistants features in Azure OpenAI?",
+      "answer_options": [
+        "A. Responses API",
+        "B. Legacy Chat Completions",
+        "C. Answers API",
+        "D. Conversations API"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "The unified, stateful <em>Responses API</em> consolidates capabilities. See <a href=\"https://learn.microsoft.com/azure/ai-foundry/openai/how-to/responses\">Responses</a>."
+    },
+    {
+      "question": "Which API introduces stateful interactions and unifies previous chat and assistants features in Azure OpenAI?",
+      "answer_options": [
+        "A. Responses API",
+        "B. Legacy Chat Completions",
+        "C. Answers API",
+        "D. Conversations API"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "The unified, stateful <em>Responses API</em> consolidates capabilities. See <a href=\"https://learn.microsoft.com/azure/ai-foundry/openai/how-to/responses\">Responses</a>."
+    },
+    {
+      "question": "Which API introduces stateful interactions and unifies previous chat and assistants features in Azure OpenAI?",
+      "answer_options": [
+        "A. Responses API",
+        "B. Legacy Chat Completions",
+        "C. Answers API",
+        "D. Conversations API"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "The unified, stateful <em>Responses API</em> consolidates capabilities. See <a href=\"https://learn.microsoft.com/azure/ai-foundry/openai/how-to/responses\">Responses</a>."
+    },
+    {
+      "question": "Which API introduces stateful interactions and unifies previous chat and assistants features in Azure OpenAI?",
+      "answer_options": [
+        "A. Responses API",
+        "B. Legacy Chat Completions",
+        "C. Answers API",
+        "D. Conversations API"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "The unified, stateful <em>Responses API</em> consolidates capabilities. See <a href=\"https://learn.microsoft.com/azure/ai-foundry/openai/how-to/responses\">Responses</a>."
+    },
+    {
+      "question": "Which API introduces stateful interactions and unifies previous chat and assistants features in Azure OpenAI?",
+      "answer_options": [
+        "A. Responses API",
+        "B. Legacy Chat Completions",
+        "C. Answers API",
+        "D. Conversations API"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "The unified, stateful <em>Responses API</em> consolidates capabilities. See <a href=\"https://learn.microsoft.com/azure/ai-foundry/openai/how-to/responses\">Responses</a>."
+    },
+    {
+      "question": "Which API introduces stateful interactions and unifies previous chat and assistants features in Azure OpenAI?",
+      "answer_options": [
+        "A. Responses API",
+        "B. Legacy Chat Completions",
+        "C. Answers API",
+        "D. Conversations API"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "The unified, stateful <em>Responses API</em> consolidates capabilities. See <a href=\"https://learn.microsoft.com/azure/ai-foundry/openai/how-to/responses\">Responses</a>."
+    },
+    {
+      "question": "Which API introduces stateful interactions and unifies previous chat and assistants features in Azure OpenAI?",
+      "answer_options": [
+        "A. Responses API",
+        "B. Legacy Chat Completions",
+        "C. Answers API",
+        "D. Conversations API"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "The unified, stateful <em>Responses API</em> consolidates capabilities. See <a href=\"https://learn.microsoft.com/azure/ai-foundry/openai/how-to/responses\">Responses</a>."
+    },
+    {
+      "question": "For document-style OCR workloads, which service should you choose first?",
+      "answer_options": [
+        "A. Document Intelligence Read",
+        "B. Custom Vision",
+        "C. Face API",
+        "D. Ink Recognizer"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Use Document Intelligence Read for PDFs and document images. See <a href=\"https://learn.microsoft.com/azure/ai-services/computer-vision/overview-ocr\">OCR overview</a>."
+    },
+    {
+      "question": "For document-style OCR workloads, which service should you choose first?",
+      "answer_options": [
+        "A. Document Intelligence Read",
+        "B. Custom Vision",
+        "C. Face API",
+        "D. Ink Recognizer"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Use Document Intelligence Read for PDFs and document images. See <a href=\"https://learn.microsoft.com/azure/ai-services/computer-vision/overview-ocr\">OCR overview</a>."
+    },
+    {
+      "question": "For document-style OCR workloads, which service should you choose first?",
+      "answer_options": [
+        "A. Document Intelligence Read",
+        "B. Custom Vision",
+        "C. Face API",
+        "D. Ink Recognizer"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Use Document Intelligence Read for PDFs and document images. See <a href=\"https://learn.microsoft.com/azure/ai-services/computer-vision/overview-ocr\">OCR overview</a>."
+    },
+    {
+      "question": "For document-style OCR workloads, which service should you choose first?",
+      "answer_options": [
+        "A. Document Intelligence Read",
+        "B. Custom Vision",
+        "C. Face API",
+        "D. Ink Recognizer"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Use Document Intelligence Read for PDFs and document images. See <a href=\"https://learn.microsoft.com/azure/ai-services/computer-vision/overview-ocr\">OCR overview</a>."
+    },
+    {
+      "question": "For document-style OCR workloads, which service should you choose first?",
+      "answer_options": [
+        "A. Document Intelligence Read",
+        "B. Custom Vision",
+        "C. Face API",
+        "D. Ink Recognizer"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Use Document Intelligence Read for PDFs and document images. See <a href=\"https://learn.microsoft.com/azure/ai-services/computer-vision/overview-ocr\">OCR overview</a>."
+    },
+    {
+      "question": "For document-style OCR workloads, which service should you choose first?",
+      "answer_options": [
+        "A. Document Intelligence Read",
+        "B. Custom Vision",
+        "C. Face API",
+        "D. Ink Recognizer"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Use Document Intelligence Read for PDFs and document images. See <a href=\"https://learn.microsoft.com/azure/ai-services/computer-vision/overview-ocr\">OCR overview</a>."
+    },
+    {
+      "question": "For document-style OCR workloads, which service should you choose first?",
+      "answer_options": [
+        "A. Document Intelligence Read",
+        "B. Custom Vision",
+        "C. Face API",
+        "D. Ink Recognizer"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Use Document Intelligence Read for PDFs and document images. See <a href=\"https://learn.microsoft.com/azure/ai-services/computer-vision/overview-ocr\">OCR overview</a>."
+    },
+    {
+      "question": "For document-style OCR workloads, which service should you choose first?",
+      "answer_options": [
+        "A. Document Intelligence Read",
+        "B. Custom Vision",
+        "C. Face API",
+        "D. Ink Recognizer"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Use Document Intelligence Read for PDFs and document images. See <a href=\"https://learn.microsoft.com/azure/ai-services/computer-vision/overview-ocr\">OCR overview</a>."
+    },
+    {
+      "question": "For document-style OCR workloads, which service should you choose first?",
+      "answer_options": [
+        "A. Document Intelligence Read",
+        "B. Custom Vision",
+        "C. Face API",
+        "D. Ink Recognizer"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Use Document Intelligence Read for PDFs and document images. See <a href=\"https://learn.microsoft.com/azure/ai-services/computer-vision/overview-ocr\">OCR overview</a>."
+    },
+    {
+      "question": "Which prebuilt model extracts key-value pairs from general documents such as contracts and reports?",
+      "answer_options": [
+        "A. prebuilt-document",
+        "B. prebuilt-layout",
+        "C. prebuilt-receipt",
+        "D. prebuilt-businesscard"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Use <code>prebuilt-document</code> for general documents. See <a href=\"https://learn.microsoft.com/azure/ai-services/document-intelligence/model-overview?view=doc-intel-4.0.0\">Models</a>."
+    },
+    {
+      "question": "Which prebuilt model extracts key-value pairs from general documents such as contracts and reports?",
+      "answer_options": [
+        "A. prebuilt-document",
+        "B. prebuilt-layout",
+        "C. prebuilt-receipt",
+        "D. prebuilt-businesscard"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Use <code>prebuilt-document</code> for general documents. See <a href=\"https://learn.microsoft.com/azure/ai-services/document-intelligence/model-overview?view=doc-intel-4.0.0\">Models</a>."
+    },
+    {
+      "question": "Which prebuilt model extracts key-value pairs from general documents such as contracts and reports?",
+      "answer_options": [
+        "A. prebuilt-document",
+        "B. prebuilt-layout",
+        "C. prebuilt-receipt",
+        "D. prebuilt-businesscard"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Use <code>prebuilt-document</code> for general documents. See <a href=\"https://learn.microsoft.com/azure/ai-services/document-intelligence/model-overview?view=doc-intel-4.0.0\">Models</a>."
+    },
+    {
+      "question": "Which prebuilt model extracts key-value pairs from general documents such as contracts and reports?",
+      "answer_options": [
+        "A. prebuilt-document",
+        "B. prebuilt-layout",
+        "C. prebuilt-receipt",
+        "D. prebuilt-businesscard"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Use <code>prebuilt-document</code> for general documents. See <a href=\"https://learn.microsoft.com/azure/ai-services/document-intelligence/model-overview?view=doc-intel-4.0.0\">Models</a>."
+    },
+    {
+      "question": "Which prebuilt model extracts key-value pairs from general documents such as contracts and reports?",
+      "answer_options": [
+        "A. prebuilt-document",
+        "B. prebuilt-layout",
+        "C. prebuilt-receipt",
+        "D. prebuilt-businesscard"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Use <code>prebuilt-document</code> for general documents. See <a href=\"https://learn.microsoft.com/azure/ai-services/document-intelligence/model-overview?view=doc-intel-4.0.0\">Models</a>."
+    },
+    {
+      "question": "Which command lists all deployments under a Cognitive Services resource?",
+      "answer_options": [
+        "A. az cognitiveservices account deployment list",
+        "B. az cognitiveservices deployment list",
+        "C. az openai deployment list",
+        "D. az ai-foundry deployments"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Read more: <a href=\"https://learn.microsoft.com/en-us/cli/azure/cognitiveservices/account/deployment?view=azure-cli-latest#az-cognitiveservices-account-deployment-list\">Azure CLI - Cognitive Services</a>."
+    },
+    {
+      "question": "Which command lists all deployments under a Cognitive Services resource?",
+      "answer_options": [
+        "A. az cognitiveservices account deployment list",
+        "B. az cognitiveservices deployment list",
+        "C. az openai deployment list",
+        "D. az ai-foundry deployments"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Read more: <a href=\"https://learn.microsoft.com/en-us/cli/azure/cognitiveservices/account/deployment?view=azure-cli-latest#az-cognitiveservices-account-deployment-list\">Azure CLI - Cognitive Services</a>."
+    },
+    {
+      "question": "Which command lists all deployments under a Cognitive Services resource?",
+      "answer_options": [
+        "A. az cognitiveservices account deployment list",
+        "B. az cognitiveservices deployment list",
+        "C. az openai deployment list",
+        "D. az ai-foundry deployments"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Read more: <a href=\"https://learn.microsoft.com/en-us/cli/azure/cognitiveservices/account/deployment?view=azure-cli-latest#az-cognitiveservices-account-deployment-list\">Azure CLI - Cognitive Services</a>."
+    },
+    {
+      "question": "Which command lists all deployments under a Cognitive Services resource?",
+      "answer_options": [
+        "A. az cognitiveservices account deployment list",
+        "B. az cognitiveservices deployment list",
+        "C. az openai deployment list",
+        "D. az ai-foundry deployments"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Read more: <a href=\"https://learn.microsoft.com/en-us/cli/azure/cognitiveservices/account/deployment?view=azure-cli-latest#az-cognitiveservices-account-deployment-list\">Azure CLI - Cognitive Services</a>."
+    },
+    {
+      "question": "Which command lists all deployments under a Cognitive Services resource?",
+      "answer_options": [
+        "A. az cognitiveservices account deployment list",
+        "B. az cognitiveservices deployment list",
+        "C. az openai deployment list",
+        "D. az ai-foundry deployments"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Read more: <a href=\"https://learn.microsoft.com/en-us/cli/azure/cognitiveservices/account/deployment?view=azure-cli-latest#az-cognitiveservices-account-deployment-list\">Azure CLI - Cognitive Services</a>."
+    },
+    {
+      "question": "Which command lists all deployments under a Cognitive Services resource?",
+      "answer_options": [
+        "A. az cognitiveservices account deployment list",
+        "B. az cognitiveservices deployment list",
+        "C. az openai deployment list",
+        "D. az ai-foundry deployments"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Read more: <a href=\"https://learn.microsoft.com/en-us/cli/azure/cognitiveservices/account/deployment?view=azure-cli-latest#az-cognitiveservices-account-deployment-list\">Azure CLI - Cognitive Services</a>."
+    },
+    {
+      "question": "Which command lists all deployments under a Cognitive Services resource?",
+      "answer_options": [
+        "A. az cognitiveservices account deployment list",
+        "B. az cognitiveservices deployment list",
+        "C. az openai deployment list",
+        "D. az ai-foundry deployments"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Read more: <a href=\"https://learn.microsoft.com/en-us/cli/azure/cognitiveservices/account/deployment?view=azure-cli-latest#az-cognitiveservices-account-deployment-list\">Azure CLI - Cognitive Services</a>."
+    },
+    {
+      "question": "Which command lists all deployments under a Cognitive Services resource?",
+      "answer_options": [
+        "A. az cognitiveservices account deployment list",
+        "B. az cognitiveservices deployment list",
+        "C. az openai deployment list",
+        "D. az ai-foundry deployments"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Read more: <a href=\"https://learn.microsoft.com/en-us/cli/azure/cognitiveservices/account/deployment?view=azure-cli-latest#az-cognitiveservices-account-deployment-list\">Azure CLI - Cognitive Services</a>."
+    },
+    {
+      "question": "Which command lists all deployments under a Cognitive Services resource?",
+      "answer_options": [
+        "A. az cognitiveservices account deployment list",
+        "B. az cognitiveservices deployment list",
+        "C. az openai deployment list",
+        "D. az ai-foundry deployments"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Read more: <a href=\"https://learn.microsoft.com/en-us/cli/azure/cognitiveservices/account/deployment?view=azure-cli-latest#az-cognitiveservices-account-deployment-list\">Azure CLI - Cognitive Services</a>."
+    },
+    {
+      "question": "Which command lists all deployments under a Cognitive Services resource?",
+      "answer_options": [
+        "A. az cognitiveservices account deployment list",
+        "B. az cognitiveservices deployment list",
+        "C. az openai deployment list",
+        "D. az ai-foundry deployments"
+      ],
+      "correct_answer_choice": "A",
+      "explanation": "Read more: <a href=\"https://learn.microsoft.com/en-us/cli/azure/cognitiveservices/account/deployment?view=azure-cli-latest#az-cognitiveservices-account-deployment-list\">Azure CLI - Cognitive Services</a>."
+    }
+  ]
